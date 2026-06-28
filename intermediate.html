@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Collocations In Use</title>
+<link rel="icon" type="image/png" href="logo.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    ukBlue: '#012169',
+                    ukRed: '#C8102E',
+                }
+            }
+        }
+    }
+</script>
+<style>
+body {
+    background-color:#f1f5f9;
+    background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+    background-size:24px 24px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+.glass-card {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.5);
+}
+.lesson-container {
+    border-left: 4px solid #dc2626;
+    margin-left: 1.75rem;
+}
+.circle-number {
+    background-color:#dc2626;
+    color:#ffffff;
+    font-weight:800;
+    min-width:3rem;
+    min-height:3rem;
+}
+.step-number {
+    background-color:#dc2626;
+    color:#ffffff;
+    font-weight:800;
+    width:2.25rem;
+    height:2.25rem;
+}
+#toast {
+    transition: opacity .25s ease, transform .25s ease;
+}
+@keyframes fadeUp {
+    from { opacity:0; transform: translateY(10px); }
+    to { opacity:1; transform: translateY(0); }
+}
+.fade-up {
+    animation: fadeUp .5s ease both;
+}
+
+/* ===== Collocation mastery cards (Bài 3 - Danh sách Collocations) ===== */
+.coll-card:hover .coll-number {
+    transform: scale(1.12) rotate(-6deg);
+}
+.level-seg {
+    transition: background .45s ease, box-shadow .45s ease, transform .3s ease;
+}
+.level-seg.filled {
+    background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 55%, #dc2626 100%);
+    box-shadow: 0 0 8px rgba(220,38,38,.45);
+}
+.coll-card:has(.level-seg.filled) {
+    border-color: #fecaca;
+}
+.level-up-pulse {
+    animation: levelUpPulse .6s ease;
+}
+@keyframes levelUpPulse {
+    0% { box-shadow: 0 0 0 0 rgba(220,38,38,.55); }
+    70% { box-shadow: 0 0 0 12px rgba(220,38,38,0); }
+    100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+}
+
+/* ===== Khu vực Game Ôn Tập (Bài 3) — Arcade UI ===== */
+.game-arcade-shell {
+    background:
+        radial-gradient(circle at 14% 18%, rgba(220,38,38,0.22), transparent 42%),
+        radial-gradient(circle at 88% 0%, rgba(239,68,68,0.22), transparent 38%),
+        linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #172554 100%);
+}
+.game-tab-btn {
+    transition: all .25s cubic-bezier(.2,.8,.2,1);
+    background: rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.14);
+}
+.game-tab-btn:hover { background: rgba(255,255,255,0.16); color: #fff; transform: translateY(-1px); }
+.game-tab-btn.active {
+    background: linear-gradient(135deg, #dc2626 0%, #1d4ed8 55%, #dc2626 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 18px rgba(220,38,38,.4), 0 0 0 1px rgba(255,255,255,.25) inset;
+    transform: translateY(-1px) scale(1.04);
+}
+.liquid-glass { background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.6); box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15); }
+.col-btn { transition: all .2s cubic-bezier(.2,.8,.2,1); }
+.col-btn.selected { background: linear-gradient(135deg,#ef4444,#dc2626) !important; color:#ffffff !important; border-color:#dc2626 !important; transform: scale(1.05) translateY(-2px); box-shadow: 0 8px 16px rgba(220,38,38,.35); }
+.col-btn.correct { background: linear-gradient(135deg,#3b82f6,#2563eb) !important; color:#fff !important; border-color:#2563eb !important; pointer-events:none; opacity:.92; box-shadow:0 8px 16px rgba(37,99,235,.35); }
+.col-btn:hover:not(.correct) { transform: translateY(-2px); }
+#rain-container, #rain-container-l4 {
+    position: relative; overflow: hidden; height: 450px; border-radius: 1.5rem;
+    background:
+        radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,.55) 50%, transparent 51%),
+        radial-gradient(2px 2px at 78% 12%, rgba(255,255,255,.45) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 55% 65%, rgba(255,255,255,.4) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 30% 82%, rgba(255,255,255,.35) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 92% 75%, rgba(255,255,255,.35) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 40% 40%, rgba(255,255,255,.3) 50%, transparent 51%),
+        linear-gradient(180deg, #0b1026 0%, #1e3a8a 55%, #172554 100%);
+}
+.falling-word { position: absolute; top: -50px; left: 50%; transform: translateX(-50%); white-space: nowrap; transition: top linear; }
+.rain-word-bubble {
+    background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 55%, #1d4ed8 100%);
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0,0,0,.45), 0 0 12px rgba(255,255,255,.2);
+    border: 1.5px solid rgba(255,255,255,.55);
+    box-shadow: 0 8px 20px rgba(37,99,235,.45), 0 0 0 1px rgba(255,255,255,.15) inset;
+    letter-spacing: .01em;
+}
+.match-col::-webkit-scrollbar { width: 6px; }
+.match-col::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+.hint-tiles { letter-spacing: .35em; }
+@keyframes floatSlow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.float-slow { animation: floatSlow 4s ease-in-out infinite; }
+
+/* Thêm class glass-panel cho Header */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 32px 0 rgba(1, 33, 105, 0.1);
+}
+</style>
+</head>
+<body>
+
+<header class="fixed top-0 left-0 w-full z-50 px-4 py-4 md:px-8 transition-all duration-400 pt-6 md:pt-8 bg-slate-100/90 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+        
+        <a href="index.html" class="transition-transform hover:scale-105 block">
+            <img src="logo.png" alt="Logo" class="h-10 md:h-12 object-contain">
+        </a>
+
+        <div class="flex items-center space-x-4 glass-panel rounded-full px-4 py-2">
+            <button class="relative group p-2 text-orange-500 hover:text-orange-600 transition-colors" title="Chuỗi ngày học">
+                <i class="fa-solid fa-fire text-lg"></i>
+                <span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-orange-100 text-[10px] font-bold">7</span>
+            </button>
+            <button class="p-2 text-ukBlue hover:text-ukRed transition-colors" title="Thống kê">
+                <i class="fa-solid fa-chart-simple text-lg"></i>
+            </button>
+            <a href="index.html" class="p-2 text-ukBlue hover:text-ukRed transition-colors" title="Tải xuống">
+                <i class="fa-solid fa-download text-lg"></i>
+            </a>
+            <button class="p-2 text-ukBlue hover:text-ukRed transition-colors relative" title="Thông báo">
+                <i class="fa-solid fa-bell text-lg"></i>
+                <span class="absolute top-1.5 right-1.5 flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-ukRed opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-ukRed"></span>
+                </span>
+            </button>
+        </div>
+    </div>
+</header>
+<div id="roadmap">
+    <div class="max-w-3xl mx-auto px-4 pb-10 pt-[104px] md:pt-[120px]">
+        <a href="index.html" id="backToHomeBtn" class="mb-6 px-4 py-2 bg-white border border-slate-300 text-slate-700 font-semibold rounded-lg hover:bg-slate-50 transition shadow-sm inline-flex items-center gap-2">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+            Quay lại trang chủ
+        </a>
+
+        <h1 class="text-3xl font-black text-[#13456F] mb-10 text-center uppercase tracking-tight">English Collocations in Use Intermediate</h1>
+
+        <div id="lesson-content">
+        </div>
+
+        <div id="global-extra-sections" class="mt-16">
+            <div class="mb-14">
+                <h2 class="text-2xl md:text-3xl font-black text-[#13456F] mb-6 border-b-4 border-[#dc2626] pb-2 inline-block">Tổng hợp Collocations</h2>
+                <div id="global-collocations-list" class="space-y-8"></div>
+            </div>
+
+            <div class="mb-14 game-arcade-shell rounded-3xl p-6 md:p-10 shadow-xl border border-slate-700">
+                <div class="flex flex-col md:flex-row items-center justify-between mb-8 gap-4">
+                    <h2 class="text-3xl font-black text-white">Game Ôn Tập Collocations</h2>
+                    <div class="relative">
+                        <button id="global-game-scope-btn" type="button" class="flex items-center gap-3 bg-slate-800/80 p-2.5 rounded-xl border border-slate-600 hover:border-red-500 transition-colors">
+                            <label class="text-slate-300 font-bold pointer-events-none">Phạm vi:</label>
+                            <span id="global-game-scope-label" class="bg-slate-700 text-white rounded-lg px-3 py-1.5 text-sm font-semibold">Tất cả bài học</span>
+                            <svg class="h-4 w-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                        </button>
+                        <div id="global-game-scope-panel" class="hidden absolute right-0 mt-2 w-64 bg-slate-800 border border-slate-600 rounded-xl shadow-2xl p-3 z-30">
+                            <p class="text-slate-400 text-xs font-bold uppercase tracking-wide mb-2 px-1">Chọn một hoặc nhiều bài</p>
+                            <label class="flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-slate-700/70 cursor-pointer">
+                                <input type="checkbox" class="global-game-scope-opt accent-red-600 w-4 h-4" value="all" checked>
+                                <span class="text-white font-semibold text-sm">Tất cả bài học</span>
+                            </label>
+                            <div class="my-1.5 border-t border-slate-700"></div>
+                            <label class="flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-slate-700/70 cursor-pointer">
+                                <input type="checkbox" class="global-game-scope-opt accent-red-600 w-4 h-4" value="3">
+                                <span class="text-slate-200 text-sm">Bài 3: Intensifying Adverbs</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-slate-700/70 cursor-pointer">
+                                <input type="checkbox" class="global-game-scope-opt accent-red-600 w-4 h-4" value="4">
+                                <span class="text-slate-200 text-sm">Bài 4: Everyday Verbs 1</span>
+                            </label>
+                            <button id="global-game-scope-apply" class="mt-2 w-full py-2 bg-red-600 hover:bg-red-500 text-white font-bold rounded-lg text-sm transition-colors">Áp dụng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <button class="gg-tab-btn active px-5 py-2.5 rounded-xl font-bold text-sm bg-white/20 text-white shadow-sm" data-target="gg-type">⌨️ Gõ Từ</button>
+                    <button class="gg-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white/5 text-slate-300 hover:bg-white/10" data-target="gg-listen">🎧 Nghe & Gõ</button>
+                    <button class="gg-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white/5 text-slate-300 hover:bg-white/10" data-target="gg-para">✍️ Viết Đoạn Văn</button>
+                    <button class="gg-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-white/5 text-slate-300 hover:bg-white/10" data-target="gg-rain">🌧️ Mưa Từ</button>
+                </div>
+
+                <div id="gg-type" class="gg-panel bg-white rounded-2xl p-8 text-center border-t-4 border-blue-400">
+                    <p class="text-blue-500 font-black uppercase text-xs tracking-wider mb-2">Gõ collocation đúng với nghĩa (gõ đúng sai sẽ hiện màu tương ứng)</p>
+                    <h3 id="gg-type-vi" class="text-2xl font-black text-[#13456F] mb-8">Nghĩa tiếng Việt</h3>
+                    <div class="relative max-w-xl mx-auto mb-6 h-14">
+                        <div id="gg-type-display" class="absolute inset-0 text-3xl font-bold tracking-[0.2em] pointer-events-none flex items-center justify-center"></div>
+                        <input type="text" id="gg-type-input" class="absolute inset-0 w-full h-full text-center text-3xl font-bold tracking-[0.2em] text-transparent caret-slate-900 bg-transparent border-b-4 border-slate-300 outline-none focus:border-blue-400 transition-colors" autocomplete="off">
+                    </div>
+                    <div id="gg-type-actions" class="hidden flex flex-wrap justify-center gap-3 mt-8">
+                        <button class="gg-rate-btn px-5 py-2.5 bg-red-100 hover:bg-red-200 text-red-700 font-bold rounded-xl transition-colors" data-rating="again">Học lại (1m)</button>
+                        <button class="gg-rate-btn px-5 py-2.5 bg-red-100 hover:bg-red-200 text-red-700 font-bold rounded-xl transition-colors" data-rating="hard">Khó (6h)</button>
+                        <button class="gg-rate-btn px-5 py-2.5 bg-blue-100 hover:bg-blue-200 text-blue-700 font-bold rounded-xl transition-colors" data-rating="good">Tốt (1d)</button>
+                        <button class="gg-rate-btn px-5 py-2.5 bg-blue-100 hover:bg-blue-200 text-blue-700 font-bold rounded-xl transition-colors" data-rating="easy">Dễ (3d)</button>
+                    </div>
+                </div>
+
+                <div id="gg-listen" class="gg-panel bg-white rounded-2xl p-8 text-center border-t-4 border-red-400 hidden">
+                    <p class="text-red-500 font-black uppercase text-xs tracking-wider mb-4">Nghe và gõ lại (không hiển thị nghĩa, không gợi ý)</p>
+                    <button id="gg-listen-btn" class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full text-white flex items-center justify-center mx-auto mb-8 shadow-lg hover:scale-105 transition-transform">
+                        <svg class="w-10 h-10 ml-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                    </button>
+                    <div class="relative max-w-xl mx-auto mb-6 h-14">
+                        <div id="gg-listen-display" class="absolute inset-0 text-3xl font-bold tracking-[0.2em] pointer-events-none flex items-center justify-center"></div>
+                        <input type="text" id="gg-listen-input" class="absolute inset-0 w-full h-full text-center text-3xl font-bold tracking-[0.2em] text-transparent caret-slate-900 bg-transparent border-b-4 border-slate-300 outline-none focus:border-red-400 transition-colors" autocomplete="off">
+                    </div>
+                    <div id="gg-listen-actions" class="hidden flex flex-wrap justify-center gap-3 mt-8">
+                        <button class="gg-rate-btn-l px-5 py-2.5 bg-red-100 hover:bg-red-200 text-red-700 font-bold rounded-xl transition-colors" data-rating="again">Học lại (1m)</button>
+                        <button class="gg-rate-btn-l px-5 py-2.5 bg-red-100 hover:bg-red-200 text-red-700 font-bold rounded-xl transition-colors" data-rating="hard">Khó (6h)</button>
+                        <button class="gg-rate-btn-l px-5 py-2.5 bg-blue-100 hover:bg-blue-200 text-blue-700 font-bold rounded-xl transition-colors" data-rating="good">Tốt (1d)</button>
+                        <button class="gg-rate-btn-l px-5 py-2.5 bg-blue-100 hover:bg-blue-200 text-blue-700 font-bold rounded-xl transition-colors" data-rating="easy">Dễ (3d)</button>
+                    </div>
+                </div>
+
+                <div id="gg-para" class="gg-panel bg-white rounded-2xl p-8 border-t-4 border-blue-400 hidden">
+                    <h3 class="text-xl font-bold text-[#13456F] mb-4">Vận dụng Collocations để viết đoạn văn</h3>
+                    <div class="bg-blue-50 p-5 rounded-xl border border-blue-100 mb-6">
+                        <p class="text-blue-700 font-bold mb-2 uppercase text-xs">Yêu cầu (Dịch đoạn sau):</p>
+                        <p id="gg-para-vi" class="text-lg font-medium text-slate-800"></p>
+                    </div>
+                    <textarea id="gg-para-input" rows="4" class="w-full border-2 border-slate-200 rounded-xl p-4 text-lg outline-none focus:border-blue-400 mb-4" placeholder="Viết đoạn văn tiếng Anh..."></textarea>
+                    <div id="gg-para-result" class="mb-6 space-y-2"></div>
+                    <div class="text-right">
+                        <button id="gg-para-check" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-xl shadow-md transition-colors">Kiểm tra đoạn văn</button>
+                    </div>
+                </div>
+
+                <div id="gg-rain" class="gg-panel bg-white rounded-2xl p-8 border-t-4 border-red-400 hidden">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="font-black text-blue-600 text-lg">Điểm: <span id="gg-rain-score">0</span></div>
+                        <div class="font-black text-red-500 text-lg" id="gg-rain-lives">❤️❤️❤️</div>
+                    </div>
+                    <div id="gg-rain-container" class="relative overflow-hidden h-[450px] bg-slate-900 rounded-2xl mb-6 shadow-inner">
+                        <div id="gg-rain-overlay" class="absolute inset-0 flex items-center justify-center bg-slate-900/80 z-10 backdrop-blur-sm">
+                            <button id="gg-rain-start" class="px-8 py-3.5 bg-gradient-to-r from-blue-600 to-red-600 text-white font-black text-lg rounded-full shadow-lg hover:scale-105 transition-transform">🌧 Bắt Đầu Mưa (5s/từ)</button>
+                        </div>
+                    </div>
+                    <input type="text" id="gg-rain-input" class="w-full text-center text-xl font-bold border-2 border-slate-200 rounded-full py-3.5 px-6 outline-none focus:border-red-400 transition-colors bg-slate-50 disabled:opacity-50" placeholder="Gõ collocation rớt xuống..." disabled>
+                </div>
+            </div>
+
+            <div class="mb-10 bg-[#242424] rounded-3xl p-6 md:p-10 shadow-xl text-slate-300">
+                <div class="flex justify-between items-center mb-8 border-b border-slate-700 pb-4">
+                    <h2 class="text-2xl font-bold text-white">Hoạt Động Học Tập</h2>
+                    <div class="text-right flex items-center gap-8">
+                        <div>
+                            <p class="text-slate-400 text-sm">Total</p>
+                            <p id="streak-total-time" class="text-[#93c5fd] font-bold text-xl">0 phút</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-400 text-sm">Past Week</p>
+                            <p id="streak-week-time" class="text-[#93c5fd] font-bold text-xl">0 phút</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 mb-6">
+                    <button id="streak-prev-month" class="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                    </button>
+                    <button id="streak-today-month" class="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors" title="Về tháng hiện tại">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="8"/></svg>
+                    </button>
+                    <button id="streak-next-month" class="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto pb-2 custom-scrollbar">
+                    <div id="streak-heatmap" class="flex gap-1.5 w-max mx-auto"></div>
+                </div>
+                <p id="streak-month-label" class="text-center text-slate-400 text-sm font-semibold mb-4">2026</p>
+
+                <div class="flex items-center justify-between text-xs text-slate-400 mt-4 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span>Ít</span>
+                        <div class="w-3.5 h-3.5 rounded-sm bg-[#3f3f46]"></div>
+                        <div class="w-3.5 h-3.5 rounded-sm bg-[#fca5a5]"></div>
+                        <div class="w-3.5 h-3.5 rounded-sm bg-[#f87171]"></div>
+                        <div class="w-3.5 h-3.5 rounded-sm bg-[#ef4444]"></div>
+                        <div class="w-3.5 h-3.5 rounded-sm bg-[#dc2626]"></div>
+                        <div class="w-3.5 h-3.5 rounded-sm bg-[#b91c1c]"></div>
+                        <span>Nhiều</span>
+                    </div>
+                    <div class="text-right">
+                        <span>Đã học:</span>
+                        <span id="streak-total-colls" class="text-red-500 font-black text-lg ml-1">0</span> <span>collocations</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 text-center pt-2">
+                    <div class="text-[#93c5fd] font-bold">Daily average: <span id="streak-daily-avg" class="text-white ml-1">0 collocations</span></div>
+                    <div class="text-[#93c5fd] font-bold">Days learned: <span id="streak-days-learned" class="text-white ml-1">0%</span></div>
+                    <div class="text-red-400 font-bold">Longest streak: <span id="streak-longest" class="text-white ml-1">0 days</span></div>
+                    <div class="text-red-400 font-bold">Current streak: <span id="streak-current" class="text-white ml-1">0 days</span></div>
+                </div>
+            </div>
+        </div>
+        </div>
+</div>
+
+
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#13456F] text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-xl opacity-0 pointer-events-none z-50"></div>
+
+<script>
+// Dữ liệu lộ trình
+const sections = [
+    { title: "Khái niệm và Phân loại Collocations", items: ["1: Khái niệm và Phân loại Collocations"] },
+    { title: "Grammatical aspects of collocations", items: ["2: Intensifying adverbs", "3: Everyday verbs 1", "4: Everyday verbs 2", "5: Everyday verbs 3"] },
+    { title: "Special aspects of collocation", items: ["6: Synonyms and confusable words 1", "7: Synonyms and confusable words 2", "8: Metaphor"] },
+    { title: "Topics: Travel and the environment", items: ["9: Weather", "10: Travel", "11: Countryside", "12: Towns and cities"] },
+    { title: "Topics: People and relationships", items: ["13: People: character and behaviour", "14: People: physical appearance", "15: Families", "16: Relationships"] },
+    { title: "Topics: Leisure and lifestyle", items: ["17: Houses, flats and rooms", "18: Eating and drinking", "19: Films and books", "20: Music", "21: Sport", "22: Health and illness"] },
+    { title: "Topics: Work and study", items: ["23: Using the Internet", "24: Study and learning", "25: Presentations", "26: Work", "27: Business", "28: Academic writing 1", "29: Academic writing 2"] },
+    { title: "Topics: Society and institutions", items: ["30: Laws and punishments", "31: Crime", "32: News", "33: Money", "34: War and peace", "35: Global problem"] },
+    { title: "Basic concepts", items: ["36: Time", "37: Sound", "38: Distance and size", "39: Colour and light", "40: Texture", "41: Taste and smell", "42: Number and frequency", "43: Movement and speed", "44: Change", "45: Ways of speaking", "46: Ways of walking"] },
+    { title: "Functions", items: ["47: Starting and finishing", "48: Talking about success and failure", "49: Talking about cause and effect", "50: Remembering and sensing", "51: Agreeing and disagreeing", "52: Talking about beliefs and opinions", "53: Deciding and choosing", "54: Claiming and denying", "55: Liking and disliking", "56: Praising and criticising"] }
+];
+
+// Hàm hiển thị thông báo
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.style.opacity = '1';
+    toast.style.transform = 'translate(-50%, 0)';
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+    }, 2200);
+}
+
+// Hàm khởi tạo và gán Event
+document.addEventListener("DOMContentLoaded", function() {
+    
+    // 1. Render danh sách bài học
+    const container = document.getElementById('lesson-content');
+    if (container) {
+        let htmlContent = '';
+        sections.forEach((section, index) => {
+            let itemsHtml = section.items.map(item => {
+                const lessonNum = item.split(':')[0].trim();
+                return `
+                <div class="lesson-item bg-white p-3 md:p-4 rounded-xl shadow-sm border border-slate-200 hover:border-red-500 transition-all cursor-pointer flex items-center justify-between gap-3 group" data-lesson="${lessonNum}">
+                    <span class="text-slate-700 font-medium group-hover:text-slate-900 transition-colors">${item}</span>
+                    <span class="text-xs font-bold text-[#13456F] bg-red-100 px-3 py-1.5 rounded-full whitespace-nowrap shadow-sm group-hover:bg-red-200 transition-colors">Xem bài học</span>
+                </div>`;
+            }).join('');
+
+            htmlContent += `
+            <div class="mb-10">
+                <div class="flex items-center mb-6">
+                    <div class="circle-number rounded-full flex items-center justify-center shadow-md text-lg">${index + 1}</div>
+                    <h2 class="ml-5 text-xl md:text-2xl font-bold text-slate-800">${section.title}</h2>
+                </div>
+                <div class="lesson-container pl-6 md:pl-8 space-y-3">
+                    ${itemsHtml}
+                </div>
+            </div>`;
+        });
+        container.innerHTML = htmlContent;
+    }
+
+    // 2. Logic điều hướng trang
+    const homepage = document.getElementById("homepage");
+    const roadmap = document.getElementById("roadmap");
+
+    const startIntermediateBtn = document.getElementById("startIntermediateBtn");
+    if (startIntermediateBtn) {
+        startIntermediateBtn.addEventListener("click", () => {
+            if(homepage) homepage.style.display = "none";
+            if(roadmap) roadmap.style.display = "block";
+            window.scrollTo({top:0, behavior:'smooth'});
+        });
+    }
+
+    const backToHomeBtn = document.getElementById("backToHomeBtn");
+    if (backToHomeBtn && backToHomeBtn.tagName !== 'A') {
+        backToHomeBtn.addEventListener("click", () => {
+            if(roadmap) roadmap.style.display = "none";
+            if(homepage) homepage.style.display = "block";
+            window.scrollTo({top:0, behavior:'smooth'});
+        });
+    }
+
+    // Chọn bài học trong Roadmap → mở file bai-N.html
+    if (container) {
+        container.addEventListener('click', function(e) {
+            const item = e.target.closest('.lesson-item');
+            if(!item) return;
+            const num = item.getAttribute('data-lesson');
+            window.location.href = 'bai-' + num + '.html';
+        });
+    }
+
+    // --- LOGIC KÉO THẢ (DRAG AND DROP) BÀI TẬP BÀI 2 ---
+    const draggables = document.querySelectorAll('.draggable-word');
+    const dropZones = document.querySelectorAll('.drop-zone');
+    const wordBank = document.getElementById('word-bank');
+    const checkBtn = document.getElementById('check-answers-btn');
+
+    draggables.forEach(draggable => {
+        draggable.addEventListener('dragstart', (e) => {
+            draggable.classList.add('opacity-40');
+            e.dataTransfer.setData('text/plain', draggable.id);
+        });
+
+        draggable.addEventListener('dragend', () => {
+            draggable.classList.remove('opacity-40');
+        });
+    });
+
+    dropZones.forEach(zone => {
+        zone.addEventListener('dragover', (e) => {
+            e.preventDefault(); // Cho phép thả
+            zone.classList.add('border-[#13456F]', 'bg-blue-50/50');
+        });
+
+        zone.addEventListener('dragleave', () => {
+            zone.classList.remove('border-[#13456F]', 'bg-blue-50/50');
+        });
+
+        zone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            zone.classList.remove('border-[#13456F]', 'bg-blue-50/50');
+            
+            const draggableId = e.dataTransfer.getData('text/plain');
+            const draggableElement = document.getElementById(draggableId);
+
+            if(draggableElement) {
+                // Nếu ô trống đã có từ, trả từ cũ về word bank
+                if (zone.children.length > 0) {
+                    const oldChild = zone.children[0];
+                    oldChild.className = 'draggable-word cursor-grab bg-white border-2 border-slate-300 px-4 py-2 rounded-lg font-bold text-[#13456F] shadow-sm transition-transform active:scale-95';
+                    if(wordBank) wordBank.appendChild(oldChild);
+                }
+                
+                // Reset style cho từ khi nằm trong câu
+                draggableElement.className = 'draggable-word cursor-grab text-[#13456F] font-black px-1.5 py-0.5 rounded';
+                zone.appendChild(draggableElement);
+                
+                // Xóa trạng thái đúng/sai cũ nếu người dùng đổi ý
+                zone.classList.remove('border-red-500', 'border-green-500', 'bg-red-50', 'bg-green-50');
+                draggableElement.classList.remove('text-red-600', 'text-green-700');
+            }
+        });
+    });
+
+    if(wordBank) {
+        // Cho phép kéo thả trả từ về Word Bank
+        wordBank.addEventListener('dragover', (e) => {
+            e.preventDefault();
+        });
+        wordBank.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const draggableId = e.dataTransfer.getData('text/plain');
+            const draggableElement = document.getElementById(draggableId);
+            if(draggableElement) {
+                // Phục hồi style gốc của cái thẻ
+                draggableElement.className = 'draggable-word cursor-grab bg-white border-2 border-slate-300 px-4 py-2 rounded-lg font-bold text-[#13456F] shadow-sm transition-transform active:scale-95';
+                wordBank.appendChild(draggableElement);
+            }
+        });
+    }
+
+    // Logic chấm điểm
+    if(checkBtn) {
+        checkBtn.addEventListener('click', () => {
+            let allFilled = true;
+            let correctCount = 0;
+
+            // Kiểm tra xem đã điền đủ chưa
+            dropZones.forEach(zone => {
+                if (zone.children.length === 0) {
+                    allFilled = false;
+                }
+            });
+
+            if (!allFilled) {
+                showToast('Vui lòng kéo thả từ vào tất cả các ô trống!');
+                return;
+            }
+
+            // Chấm điểm
+            dropZones.forEach(zone => {
+                const correctAnswer = zone.getAttribute('data-answer');
+                const child = zone.children[0];
+                const userAnswer = child.textContent.trim();
+
+                zone.classList.remove('border-slate-400', 'border-dashed');
+                zone.classList.add('border-b-2', 'border-solid');
+
+                if (userAnswer === correctAnswer) {
+                    zone.classList.remove('border-red-500', 'bg-red-50');
+                    zone.classList.add('border-green-500', 'bg-green-50');
+                    child.classList.remove('text-[#13456F]', 'text-red-600');
+                    child.classList.add('text-green-700');
+                    correctCount++;
+                } else {
+                    zone.classList.remove('border-green-500', 'bg-green-50');
+                    zone.classList.add('border-red-500', 'bg-red-50');
+                    child.classList.remove('text-[#13456F]', 'text-green-700');
+                    child.classList.add('text-red-600');
+                }
+            });
+
+            if (correctCount === 6) {
+                showToast('Tuyệt vời! Bạn đã làm đúng tất cả 6 câu.');
+            } else {
+                showToast(`Bạn làm đúng ${correctCount}/6 câu. Hãy thử lại những câu sai nhé!`);
+            }
+        });
+    }
+
+    // --- LOGIC BÀI TẬP BÀI 3 ---
+    
+    // EXERCISE 1 (Lesson 3): Drag and Drop
+    const draggables3 = document.querySelectorAll('.draggable-word-3');
+    const dropZones3 = document.querySelectorAll('.drop-zone-3');
+    const wordBank3 = document.getElementById('word-bank-3');
+
+    draggables3.forEach(draggable => {
+        draggable.addEventListener('dragstart', (e) => {
+            draggable.classList.add('opacity-40');
+            e.dataTransfer.setData('text/plain', draggable.id);
+        });
+        draggable.addEventListener('dragend', () => {
+            draggable.classList.remove('opacity-40');
+        });
+    });
+
+    dropZones3.forEach(zone => {
+        zone.addEventListener('dragover', (e) => {
+            e.preventDefault(); 
+            zone.classList.add('border-[#13456F]', 'bg-blue-50');
+        });
+        zone.addEventListener('dragleave', () => {
+            zone.classList.remove('border-[#13456F]', 'bg-blue-50');
+        });
+        zone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            zone.classList.remove('border-[#13456F]', 'bg-blue-50');
+            
+            const draggableId = e.dataTransfer.getData('text/plain');
+            const draggableElement = document.getElementById(draggableId);
+
+            if(draggableElement) {
+                if (zone.children.length > 0) {
+                    const oldChild = zone.children[0];
+                    oldChild.className = 'draggable-word-3 cursor-grab bg-white border-2 border-slate-300 px-4 py-1.5 rounded-lg font-bold text-[#13456F] shadow-sm transition-transform active:scale-95';
+                    if(wordBank3) wordBank3.appendChild(oldChild);
+                }
+                draggableElement.className = 'draggable-word-3 cursor-grab text-[#13456F] font-black px-1.5 py-0.5 rounded';
+                zone.appendChild(draggableElement);
+                
+                zone.classList.remove('border-red-500', 'border-green-500', 'bg-red-50', 'bg-green-50');
+                draggableElement.classList.remove('text-red-600', 'text-green-700');
+            }
+        });
+    });
+
+    if(wordBank3) {
+        wordBank3.addEventListener('dragover', (e) => { e.preventDefault(); });
+        wordBank3.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const draggableId = e.dataTransfer.getData('text/plain');
+            const draggableElement = document.getElementById(draggableId);
+            if(draggableElement) {
+                draggableElement.className = 'draggable-word-3 cursor-grab bg-white border-2 border-slate-300 px-4 py-1.5 rounded-lg font-bold text-[#13456F] shadow-sm transition-transform active:scale-95';
+                wordBank3.appendChild(draggableElement);
+            }
+        });
+    }
+
+    // EXERCISE 2 (Lesson 3): Click to cross out
+    document.querySelectorAll('.row-ex2').forEach(row => {
+        const options = row.querySelectorAll('.collocation-option');
+        options.forEach(opt => {
+            opt.addEventListener('click', () => {
+                // Reset all in row
+                options.forEach(o => {
+                    o.classList.remove('line-through', 'text-red-600', 'font-bold', 'selected-ex2');
+                    o.classList.remove('bg-red-50', 'border', 'border-red-200'); // Check styles
+                    o.classList.add('text-slate-700');
+                });
+                // Apply to clicked
+                opt.classList.remove('text-slate-700');
+                opt.classList.add('line-through', 'text-red-600', 'font-bold', 'selected-ex2');
+            });
+        });
+    });
+
+    // EXERCISE 3 (Lesson 3): Select change reset styles
+    document.querySelectorAll('.ex3-select').forEach(sel => {
+        sel.addEventListener('change', () => {
+            sel.classList.remove('text-green-700', 'text-red-600', 'border-green-500', 'border-red-500', 'bg-green-100', 'bg-red-100');
+            sel.classList.add('text-[#13456F]', 'border-[#13456F]', 'bg-blue-100/60');
+        });
+    });
+
+    // CHECK ANSWERS BÀI 3
+    const checkBtn3 = document.getElementById('check-answers-btn-3');
+    if(checkBtn3) {
+        checkBtn3.addEventListener('click', () => {
+            let totalCorrect = 0;
+            let totalQuestions = 10 + 5 + 5; // Ex1:10, Ex2:5, Ex3:5
+            let allFilled = true;
+
+            // Check Ex 1
+            dropZones3.forEach(zone => {
+                if (zone.children.length === 0) allFilled = false;
+            });
+            
+            if (!allFilled) {
+                showToast('Vui lòng hoàn thành kéo thả ở Bài 1 trước khi kiểm tra!');
+                return;
+            }
+
+            // Evaluate Ex 1
+            dropZones3.forEach(zone => {
+                const correctAnswers = zone.getAttribute('data-answer').split(',');
+                const child = zone.children[0];
+                const userAnswer = child.textContent.trim();
+
+                zone.classList.remove('border-slate-400', 'border-dashed');
+                zone.classList.add('border-b-2', 'border-solid');
+
+                if (correctAnswers.includes(userAnswer)) {
+                    zone.classList.remove('border-red-500', 'bg-red-50');
+                    zone.classList.add('border-green-500', 'bg-green-50');
+                    child.classList.remove('text-[#13456F]', 'text-red-600');
+                    child.classList.add('text-green-700');
+                    totalCorrect++;
+                } else {
+                    zone.classList.remove('border-green-500', 'bg-green-50');
+                    zone.classList.add('border-red-500', 'bg-red-50');
+                    child.classList.remove('text-[#13456F]', 'text-green-700');
+                    child.classList.add('text-red-600');
+                }
+            });
+
+            // Evaluate Ex 2
+            let ex2AnsweredCount = 0;
+            document.querySelectorAll('.row-ex2').forEach(row => {
+                const selected = row.querySelector('.selected-ex2');
+                if (selected) {
+                    ex2AnsweredCount++;
+                    const isWrongCollocation = selected.getAttribute('data-wrong') === 'true';
+                    if (isWrongCollocation) {
+                        selected.classList.add('bg-green-100', 'border', 'border-green-300', 'px-2');
+                        selected.classList.remove('text-red-600');
+                        selected.classList.add('text-green-700');
+                        totalCorrect++;
+                    } else {
+                        selected.classList.add('bg-red-100', 'border', 'border-red-300', 'px-2');
+                    }
+                }
+            });
+            
+            if(ex2AnsweredCount < 5) {
+                showToast('Bạn chưa chọn hết các câu sai ở Bài 2!');
+                return;
+            }
+
+            // Evaluate Ex 3
+            document.querySelectorAll('.ex3-select').forEach(sel => {
+                const correctAnswer = sel.getAttribute('data-answer');
+                const userAnswer = sel.value;
+                
+                sel.classList.remove('bg-blue-100/60', 'border-[#13456F]', 'text-[#13456F]');
+                
+                if (userAnswer === correctAnswer) {
+                    sel.classList.add('bg-green-100', 'border-green-500', 'text-green-700', 'border-solid');
+                    sel.classList.remove('border-dashed');
+                    totalCorrect++;
+                } else {
+                    sel.classList.add('bg-red-100', 'border-red-500', 'text-red-600', 'border-solid');
+                    sel.classList.remove('border-dashed');
+                }
+            });
+
+            // Final Result Toast
+            if (totalCorrect === totalQuestions) {
+                showToast(`Xuất sắc! Bạn đúng trọn vẹn ${totalCorrect}/${totalQuestions} câu.`);
+            } else {
+                showToast(`Bạn đúng ${totalCorrect}/${totalQuestions} câu. Hãy xem lại phần bôi đỏ nhé!`);
+            }
+        });
+    }
+
+});
+
+// =====================================================================
+// COLLOCATION MASTERY PROGRESS — Danh sách Collocations (Bài 3)
+// =====================================================================
+(function () {
+    const STORAGE_KEY = 'collocationMasteryProgress';
+    const MAX_LEVEL = 5;
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const SRS_INTERVALS_DAYS = [1, 3, 7, 14, 30];
+    const LAPSE_INTERVAL_MINUTES = 10;
+
+    function loadProgress() {
+        try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function saveProgress(data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getEntry(progress, collId) {
+        return progress[collId] || { level: 0, lastReview: null, nextReview: null, reviewCount: 0 };
+    }
+
+    function formatDueText(entry) {
+        const now = Date.now();
+        if (!entry.lastReview) return 'Chưa học lần nào';
+
+        const remaining = entry.nextReview - now;
+        if (remaining <= 0) return '🔔 Đến hạn ôn tập';
+        if (remaining < 60 * 60 * 1000) return 'Ôn lại sau ít phút nữa';
+        if (remaining < DAY_MS) return 'Ôn lại trong hôm nay';
+
+        const days = Math.ceil(remaining / DAY_MS);
+        return entry.level >= MAX_LEVEL
+            ? `✅ Đã thuộc · ôn lại sau ${days} ngày`
+            : `Ôn lại sau ${days} ngày`;
+    }
+
+    function renderCard(collId) {
+        const card = document.querySelector(`.coll-card[data-coll-id="${collId}"]`);
+        if (!card) return;
+
+        const progress = loadProgress();
+        const entry = getEntry(progress, collId);
+
+        const label = card.querySelector('.level-label');
+        if (label) label.textContent = `${entry.level}/${MAX_LEVEL}`;
+
+        card.querySelectorAll('.level-seg').forEach(seg => {
+            const segNum = parseInt(seg.getAttribute('data-seg'), 10);
+            seg.classList.toggle('filled', segNum <= entry.level);
+        });
+
+        const statusEl = card.querySelector('.review-status');
+        if (statusEl) {
+            const isDue = entry.lastReview && Date.now() >= entry.nextReview;
+            statusEl.textContent = formatDueText(entry);
+            statusEl.classList.toggle('text-red-500', !!isDue);
+            statusEl.classList.toggle('text-slate-400', !isDue);
+        }
+    }
+
+    function renderAllCards() {
+        document.querySelectorAll('.coll-card[data-coll-id]').forEach(card => {
+            renderCard(card.getAttribute('data-coll-id'));
+        });
+    }
+
+    window.markCollocationAnswer = function (collId, isCorrect) {
+        const progress = loadProgress();
+        const entry = getEntry(progress, collId);
+        const now = Date.now();
+        let leveledUp = false;
+
+        if (isCorrect) {
+            if (entry.level < MAX_LEVEL) leveledUp = true;
+            entry.level = Math.min(MAX_LEVEL, entry.level + 1);
+            const days = SRS_INTERVALS_DAYS[entry.level - 1] || SRS_INTERVALS_DAYS[0];
+            entry.nextReview = now + days * DAY_MS;
+        } else {
+            entry.level = Math.max(0, entry.level - 1);
+            entry.nextReview = now + LAPSE_INTERVAL_MINUTES * 60 * 1000;
+        }
+
+        entry.lastReview = now;
+        entry.reviewCount = (entry.reviewCount || 0) + 1;
+
+        progress[collId] = entry;
+        saveProgress(progress);
+        renderCard(collId);
+
+        if (leveledUp) {
+            const card = document.querySelector(`.coll-card[data-coll-id="${collId}"]`);
+            if (card) {
+                card.classList.add('level-up-pulse');
+                setTimeout(() => card.classList.remove('level-up-pulse'), 650);
+            }
+            if (typeof showToast === 'function') {
+                showToast(`🔥 Tăng mức ghi nhớ! "${collId}" đã lên mức ${entry.level}/${MAX_LEVEL}.`);
+            }
+        }
+        return progress[collId];
+    };
+
+    window.getCollocationProgress = function (collId) {
+        const progress = loadProgress();
+        return getEntry(progress, collId);
+    };
+
+    window.getDueCollocations = function () {
+        const progress = loadProgress();
+        const now = Date.now();
+        const ids = [];
+        document.querySelectorAll('.coll-card[data-coll-id]').forEach(card => {
+            const collId = card.getAttribute('data-coll-id');
+            const entry = getEntry(progress, collId);
+            if (!entry.lastReview || now >= entry.nextReview) ids.push(collId);
+        });
+        return ids;
+    };
+
+    document.addEventListener('DOMContentLoaded', renderAllCards);
+})();
+</script>
+
+<script>
+const collocationsData = [
+    { eng: "Highly unlikely", vi: "Rất khó xảy ra", id: "b3-001" },
+    { eng: "Highly unusual", vi: "Rất bất thường", id: "b3-002" },
+    { eng: "Highly successful", vi: "Rất thành công", id: "b3-003" },
+    { eng: "Highly competitive", vi: "Rất cạnh tranh", id: "b3-004" },
+    { eng: "Highly profitable", vi: "Rất lợi nhuận", id: "b3-005" },
+    { eng: "Highly effective", vi: "Rất hiệu quả", id: "b3-006" },
+    { eng: "Highly controversial", vi: "Rất gây tranh cãi", id: "b3-007" },
+    { eng: "Highly recommended", vi: "Đáng khuyên dùng", id: "b3-008" },
+    { eng: "Utterly ridiculous", vi: "Cực kỳ lố bịch", id: "b3-009" },
+    { eng: "Utterly stupid", vi: "Cực kỳ ngu ngốc", id: "b3-010" },
+    { eng: "Utterly impossible", vi: "Cực kỳ không thể", id: "b3-011" },
+    { eng: "Utterly wrong", vi: "Hoàn toàn sai lầm", id: "b3-012" },
+    { eng: "Utterly alone", vi: "Hoàn toàn cô đơn", id: "b3-013" },
+    { eng: "Utterly appalled", vi: "Cực kỳ bàng hoàng", id: "b3-014" },
+    { eng: "Utterly convinced", vi: "Hoàn toàn tin tưởng", id: "b3-015" },
+    { eng: "Utterly devastated", vi: "Cực kỳ suy sụp", id: "b3-016" },
+    { eng: "Utterly miserable", vi: "Cực kỳ khổ sở", id: "b3-017" },
+    { eng: "Bitterly disappointed", vi: "Vô cùng thất vọng", id: "b3-018" },
+    { eng: "Bitterly disappointing", vi: "Vô cùng đáng thất vọng", id: "b3-019" },
+    { eng: "Bitterly resent", vi: "Vô cùng phẫn nộ", id: "b3-020" },
+    { eng: "Bitterly criticise", vi: "Chỉ trích gay gắt", id: "b3-021" },
+    { eng: "Bitterly regret", vi: "Vô cùng hối tiếc", id: "b3-022" },
+    { eng: "Bitterly complain", vi: "Than phiền gay gắt", id: "b3-023" },
+    { eng: "Bitterly weep", vi: "Khóc nức nở", id: "b3-024" },
+    { eng: "Deeply ashamed", vi: "Vô cùng hổ thẹn", id: "b3-025" },
+    { eng: "Deeply concerned", vi: "Rất lo lắng", id: "b3-026" },
+    { eng: "Deeply shocked", vi: "Vô cùng bàng hoàng", id: "b3-027" },
+    { eng: "Deeply committed", vi: "Vô cùng tận tâm", id: "b3-028" },
+    { eng: "Deeply moved", vi: "Vô cùng cảm động", id: "b3-029" },
+    { eng: "Deeply affected", vi: "Bị ảnh hưởng sâu sắc", id: "b3-030" },
+    { eng: "Deeply hurt", vi: "Đau lòng sâu sắc", id: "b3-031" },
+    { eng: "Deeply regret", vi: "Vô cùng hối hận", id: "b3-032" },
+    { eng: "Deeply religious", vi: "Sùng đạo", id: "b3-033" },
+    { eng: "Deeply unhappy", vi: "Vô cùng bất hạnh", id: "b3-034" },
+    { eng: "Ridiculously cheap", vi: "Rẻ đến mức vô lý", id: "b3-035" },
+    { eng: "Ridiculously expensive", vi: "Đắt vô lý", id: "b3-036" },
+    { eng: "Ridiculously easy", vi: "Dễ đến khó tin", id: "b3-037" },
+    { eng: "Ridiculously low", vi: "Thấp vô lý", id: "b3-038" },
+    { eng: "Ridiculously long", vi: "Dài vô lý", id: "b3-039" },
+    { eng: "Ridiculously small", vi: "Nhỏ vô lý", id: "b3-040" },
+    { eng: "Ridiculously early", vi: "Sớm vô lý", id: "b3-041" },
+    { eng: "Strongly oppose", vi: "Phản đối kịch liệt", id: "b3-042" },
+    { eng: "Strongly influence", vi: "Ảnh hưởng mạnh mẽ", id: "b3-043" },
+    { eng: "Strongly believe", vi: "Tin tưởng mạnh mẽ", id: "b3-044" },
+    { eng: "Strongly deny", vi: "Phủ nhận kịch liệt", id: "b3-045" },
+    { eng: "Strongly recommend", vi: "Đặc biệt khuyên dùng", id: "b3-046" },
+    { eng: "Strongly support", vi: "Ủng hộ mạnh mẽ", id: "b3-047" },
+    { eng: "Strongly condemn", vi: "Lên án gay gắt", id: "b3-048" },
+    { eng: "Strongly suggest", vi: "Đề nghị mạnh mẽ", id: "b3-049" },
+    { eng: "Strongly feel", vi: "Cảm thấy rõ rệt", id: "b3-050" },
+    { eng: "Strongly argue", vi: "Lập luận đanh thép", id: "b3-051" },
+    { eng: "Strongly object", vi: "Phản đối mạnh mẽ", id: "b3-052" }
+];
+
+const allGameCollocations = collocationsData.map(c => {
+    let parts = c.eng.split(' ');
+    let adv = parts[0];
+    return { eng: c.eng, adv: adv, base: parts.slice(1).join(' '), vi: c.vi, collId: c.id };
+});
+
+// BIẾN LƯU TRỮ DỮ LIỆU ĐÃ ĐƯỢC LỌC (Khởi tạo mặc định là có Toàn bộ)
+let filteredGameCollocations = [...allGameCollocations];
+
+function markGameAnswer(collId, isCorrect) {
+    if (typeof window.markCollocationAnswer === 'function') {
+        window.markCollocationAnswer(collId, isCorrect);
+    }
+}
+
+// XỬ LÝ SỰ KIỆN KHI THAY ĐỔI DROPDOWN LỌC
+const gameFilterSelect = document.getElementById('game-filter-select');
+if (gameFilterSelect) {
+    gameFilterSelect.addEventListener('change', function(e) {
+        const val = e.target.value;
+        if(val === 'all') {
+            filteredGameCollocations = [...allGameCollocations];
+        } else if (val === 'Utterly') {
+            // Nhóm này đặc biệt vì có cả Absolutely và Utterly
+            filteredGameCollocations = allGameCollocations.filter(c => c.adv === 'Utterly' || c.eng.startsWith('Absolutely'));
+        } else {
+            filteredGameCollocations = allGameCollocations.filter(c => c.adv === val);
+        }
+        
+        // Khởi tạo và cập nhật lại toàn bộ Game ngay khi đổi tùy chọn lọc
+        if(typeof initMatch === 'function') initMatch();
+        if(typeof buildG2Queue === 'function') { buildG2Queue(); nextG2(); }
+        if(typeof buildG3Queue === 'function') { buildG3Queue(); nextG3(); }
+        if(typeof buildG4Queue === 'function') { buildG4Queue(); loadG4(); }
+        
+        // Reset Trò chơi Mưa từ (Game 5)
+        if (typeof dInt !== 'undefined') clearInterval(dInt);
+        if (typeof aDrops !== 'undefined' && aDrops) {
+            aDrops.forEach(d => clearInterval(d.t));
+            aDrops = [];
+        }
+        const rCon = document.getElementById('rain-container');
+        const rInp = document.getElementById('rain-input');
+        if (rCon) rCon.querySelectorAll('.falling-word').forEach(el => el.remove());
+        if (rInp) { rInp.disabled = true; rInp.value = ''; }
+        const startOverlay = document.getElementById('rain-start-overlay');
+        if(startOverlay) startOverlay.style.display = 'flex';
+        
+        // Reset Phát âm (Game 6)
+        if(typeof nextG6 === 'function') nextG6();
+        
+        showToast(`Đã lọc game theo nhóm: ${val === 'all' ? 'Toàn bộ' : val}`);
+    });
+}
+
+document.querySelectorAll('.game-tab-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.game-tab-btn').forEach(b => b.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+        const target = e.currentTarget.dataset.target;
+        const targetEl = document.getElementById(target);
+        if (targetEl) targetEl.classList.remove('hidden');
+        if (target === 'game-2' && typeof buildG2Queue === 'function') { buildG2Queue(); nextG2(); }
+        if (target === 'game-3' && typeof buildG3Queue === 'function') { buildG3Queue(); nextG3(); }
+        if (target === 'game-4' && typeof buildG4Queue === 'function') { buildG4Queue(); loadG4(); }
+    });
+});
+
+// ============== GAME 1: GHÉP TỪ (3 cột) ==============
+let s1 = null, s2 = null, s3 = null;
+function initMatch() {
+    const m1 = document.getElementById('match-col-1'), m2 = document.getElementById('match-col-2'), m3 = document.getElementById('match-col-3');
+    if (!m1 || !m2 || !m3) return;
+    const advs = [...new Set(filteredGameCollocations.map(i => i.adv))];
+    const bases = [...filteredGameCollocations].sort(() => Math.random() - 0.5);
+    const vts = [...filteredGameCollocations].sort(() => Math.random() - 0.5);
+    
+    m1.innerHTML = advs.map(a => `<button class="col-btn w-full bg-blue-50 border border-blue-200 text-blue-800 p-3 rounded-xl mb-2.5 font-bold shadow-sm hover:border-blue-400 hover:shadow-md" data-t="1" data-v="${a}">${a}</button>`).join('');
+    m2.innerHTML = bases.map(b => `<button class="col-btn w-full bg-blue-50 border border-blue-200 text-blue-800 p-3 rounded-xl mb-2.5 font-bold shadow-sm hover:border-blue-400 hover:shadow-md" data-t="2" data-v="${b.base}" data-id="${b.collId}">${b.base}</button>`).join('');
+    m3.innerHTML = vts.map(v => `<button class="col-btn w-full bg-red-50 border border-red-200 text-red-800 p-3 rounded-xl mb-2.5 text-sm font-bold shadow-sm hover:border-red-400 hover:shadow-md" data-t="3" data-v="${v.vi}">${v.vi}</button>`).join('');
+
+    document.querySelectorAll('#game-1 .col-btn').forEach(btn => btn.addEventListener('click', e => {
+        const t = e.currentTarget.dataset.t;
+        document.querySelectorAll(`#match-col-${t} .col-btn:not(.correct)`).forEach(b => b.classList.remove('selected'));
+        e.currentTarget.classList.add('selected');
+        if (t == '1') s1 = e.currentTarget;
+        if (t == '2') s2 = e.currentTarget;
+        if (t == '3') s3 = e.currentTarget;
+
+        if (s1 && s2 && s3) {
+            const a = s1.dataset.v, b = s2.dataset.v, v = s3.dataset.v, id = s2.dataset.id;
+            if (filteredGameCollocations.some(c => c.adv === a && c.base === b && c.vi === v)) {
+                s2.classList.add('correct'); s3.classList.add('correct');
+                showToast('Ghép chính xác!');
+                markGameAnswer(id, true);
+                s2 = s3 = null;
+            } else {
+                showToast('Chưa đúng!');
+                s1.classList.remove('selected'); s2.classList.remove('selected'); s3.classList.remove('selected');
+                s1 = s2 = s3 = null;
+            }
+        }
+    }));
+}
+if(document.getElementById('match-col-1')) initMatch();
+
+// ============== GAME 2 & 3: GÕ TỪ / NGHE & GÕ ==============
+function shuffleArr(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+let g2Cur = null, g3Cur = null, g2Queue = [], g2Pos = 0, g3Queue = [], g3Pos = 0;
+function buildG2Queue() { g2Queue = shuffleArr(filteredGameCollocations); g2Pos = 0; }
+function buildG3Queue() { g3Queue = shuffleArr(filteredGameCollocations); g3Pos = 0; }
+
+function nextG2() {
+    if (g2Queue.length === 0) return;
+    if (g2Pos >= g2Queue.length) buildG2Queue();
+    g2Cur = g2Queue[g2Pos++];
+    const g2Meaning = document.getElementById('g2-meaning');
+    const g2Input = document.getElementById('g2-input');
+    const g2Hint = document.getElementById('g2-hint-display');
+    if(g2Meaning) g2Meaning.textContent = g2Cur.vi;
+    if(g2Input) g2Input.value = '';
+    if(g2Hint) g2Hint.textContent = '';
+}
+function nextG3() {
+    if (g3Queue.length === 0) return;
+    if (g3Pos >= g3Queue.length) buildG3Queue();
+    g3Cur = g3Queue[g3Pos++];
+    const g3Input = document.getElementById('g3-input');
+    const g3Hint = document.getElementById('g3-hint-display');
+    if(g3Input) g3Input.value = '';
+    if(g3Hint) g3Hint.textContent = '';
+}
+
+const g2HintBtn = document.getElementById('g2-hint-btn');
+if (g2HintBtn) g2HintBtn.addEventListener('click', () => {
+    if(!g2Cur) return;
+    let s = g2Cur.eng, h = Array(s.length).fill('_'), r = [];
+    while (r.length < 3 && r.length < s.replace(/ /g, '').length) {
+        let x = Math.floor(Math.random() * s.length);
+        if (s[x] !== ' ' && !r.includes(x)) r.push(x);
+    }
+    for (let i = 0; i < s.length; i++) {
+        if (s[i] === ' ') h[i] = ' ';
+        if (r.includes(i)) h[i] = s[i];
+    }
+    document.getElementById('g2-hint-display').textContent = h.join('');
+});
+const g2CheckBtn = document.getElementById('g2-check-btn');
+if (g2CheckBtn) g2CheckBtn.addEventListener('click', () => {
+    if(!g2Cur) return;
+    if (document.getElementById('g2-input').value.trim().toLowerCase() === g2Cur.eng.toLowerCase()) {
+        showToast('Tuyệt!'); markGameAnswer(g2Cur.collId, true); nextG2();
+    } else {
+        showToast('Sai rồi!'); markGameAnswer(g2Cur.collId, false);
+    }
+});
+
+const g3ListenBtn = document.getElementById('g3-listen-btn');
+if (g3ListenBtn) g3ListenBtn.addEventListener('click', () => {
+    if(!g3Cur) return;
+    let u = new SpeechSynthesisUtterance(g3Cur.eng);
+    u.lang = 'en-US';
+    window.speechSynthesis.speak(u);
+});
+const g3HintBtn = document.getElementById('g3-hint-btn');
+if (g3HintBtn) g3HintBtn.addEventListener('click', () => {
+    if(g3Cur) document.getElementById('g3-hint-display').textContent = g3Cur.vi
+});
+const g3CheckBtn = document.getElementById('g3-check-btn');
+if (g3CheckBtn) g3CheckBtn.addEventListener('click', () => {
+    if(!g3Cur) return;
+    if (document.getElementById('g3-input').value.trim().toLowerCase() === g3Cur.eng.toLowerCase()) {
+        showToast('Chính xác!'); markGameAnswer(g3Cur.collId, true); nextG3();
+    } else {
+        showToast('Nghe kỹ lại!'); markGameAnswer(g3Cur.collId, false);
+    }
+});
+buildG2Queue(); nextG2();
+buildG3Queue(); nextG3();
+
+// ============== GAME 4: VIẾT CÂU ==============
+const sData = [
+    { vi: "Thật rất khó xảy ra rằng anh ấy sẽ chiến thắng.", eng: "It is highly unlikely that he will win.", hint: "It / is / that / he / will / win", grammar: "It + is + highly + adj + that + S + V", collId: "b3-001" },
+    { vi: "Thật bất thường khi cô ấy đến muộn như vậy.", eng: "It is highly unusual for her to be late like that.", hint: "It / is / for / her / to / be / late / like that", grammar: "It + is + highly + adj + for + O + to V", collId: "b3-002" },
+    { vi: "Công ty của anh ấy rất thành công trong lĩnh vực công nghệ.", eng: "His company is highly successful in the technology sector.", hint: "His / company / is / in / the / technology / sector", grammar: "S + be + highly + adj + in + N", collId: "b3-003" },
+    { vi: "Thị trường việc làm hiện nay rất cạnh tranh.", eng: "The job market is highly competitive nowadays.", hint: "The / job / market / is / nowadays", grammar: "S + be + highly + adj", collId: "b3-004" },
+    { vi: "Việc kinh doanh này rất có lợi nhuận cho các nhà đầu tư.", eng: "This business is highly profitable for investors.", hint: "This / business / is / for / investors", grammar: "S + be + highly + adj + for + N", collId: "b3-005" },
+    { vi: "Phương pháp này rất hiệu quả trong việc giảm căng thẳng.", eng: "This method is highly effective at reducing stress.", hint: "This / method / is / at / reducing / stress", grammar: "S + be + highly + adj + at + V-ing", collId: "b3-006" },
+    { vi: "Quyết định đó rất gây tranh cãi trong dư luận.", eng: "That decision is highly controversial among the public.", hint: "That / decision / is / among / the / public", grammar: "S + be + highly + adj + among + N", collId: "b3-007" },
+    { vi: "Nhà hàng này rất đáng được khuyên dùng cho bữa tối.", eng: "This restaurant is highly recommended for dinner.", hint: "This / restaurant / is / for / dinner", grammar: "S + be + highly + recommended + for + N", collId: "b3-008" },
+    { vi: "Toàn bộ kế hoạch đó thật cực kỳ lố bịch.", eng: "The whole plan is utterly ridiculous.", hint: "The / whole / plan / is", grammar: "S + be + utterly + adj", collId: "b3-009" },
+    { vi: "Đó là một sai lầm cực kỳ ngu ngốc.", eng: "That was an utterly stupid mistake.", hint: "That / was / an / mistake", grammar: "S + be + an + utterly + adj + N", collId: "b3-010" },
+    { vi: "Việc hoàn thành dự án trong một ngày là cực kỳ không thể.", eng: "Finishing the project in a day is utterly impossible.", hint: "Finishing / the / project / in / a / day / is", grammar: "V-ing + is + utterly + adj", collId: "b3-011" },
+    { vi: "Lời buộc tội của anh ta hoàn toàn sai lầm.", eng: "His accusation is utterly wrong.", hint: "His / accusation / is", grammar: "S + be + utterly + adj", collId: "b3-012" },
+    { vi: "Sau khi chuyển đến thành phố mới, cô ấy cảm thấy hoàn toàn cô cô đơn.", eng: "After moving to the new city, she felt utterly alone.", hint: "After / moving / to / the / new / city / she / felt", grammar: "S + felt + utterly + adj", collId: "b3-013" },
+    { vi: "Chúng tôi cực kỳ bàng hoàng trước hành vi của anh ta.", eng: "We were utterly appalled by his behaviour.", hint: "We / were / by / his / behaviour", grammar: "S + be + utterly + appalled + by + N", collId: "b3-014" },
+    { vi: "Tôi hoàn toàn tin tưởng rằng cô ấy đúng.", eng: "I am utterly convinced that she is right.", hint: "I / am / that / she / is / right", grammar: "S + be + utterly + convinced + that + S + V", collId: "b3-015" },
+    { vi: "Gia đình họ cực kỳ suy sụp sau tin tức đó.", eng: "Their family was utterly devastated by the news.", hint: "Their / family / was / by / the / news", grammar: "S + be + utterly + devastated + by + N", collId: "b3-016" },
+    { vi: "Anh ấy cảm thấy cực kỳ khổ sở trong công việc hiện tại.", eng: "He feels utterly miserable in his current job.", hint: "He / feels / in / his / current / job", grammar: "S + feel(s) + utterly + adj", collId: "b3-017" },
+    { vi: "Cô ấy vô cùng thất vọng với kết quả đó.", eng: "She was bitterly disappointed with the result.", hint: "She / was / with / the / result", grammar: "S + was/were + bitterly + disappointed + with + N", collId: "b3-018" },
+    { vi: "Kết quả của trận đấu thật vô cùng đáng thất vọng.", eng: "The result of the match was bitterly disappointing.", hint: "The / result / of / the / match / was", grammar: "S + be + bitterly + adj", collId: "b3-019" },
+    { vi: "Anh ấy vô cùng phẫn nộ vì bị đối xử bất công.", eng: "He bitterly resents being treated unfairly.", hint: "He / being / treated / unfairly", grammar: "S + bitterly + resent(s) + V-ing", collId: "b3-020" },
+    { vi: "Các nhà phê bình chỉ trích gay gắt bộ phim mới.", eng: "Critics bitterly criticised the new film.", hint: "Critics / the / new / film", grammar: "S + bitterly + criticise(d) + O", collId: "b3-021" },
+    { vi: "Tôi vô cùng hối tiếc vì đã không nghe lời khuyên của bạn.", eng: "I bitterly regret not listening to your advice.", hint: "I / not / listening / to / your / advice", grammar: "S + bitterly + regret(s) + V-ing", collId: "b3-022" },
+    { vi: "Khách hàng than phiền gay gắt về dịch vụ kém.", eng: "Customers bitterly complained about the poor service.", hint: "Customers / about / the / poor / service", grammar: "S + bitterly + complain(ed) + about + N", collId: "b3-023" },
+    { vi: "Đứa trẻ khóc nức nở khi món đồ chơi của nó bị mất.", eng: "The child bitterly wept when her toy was lost.", hint: "The / child / when / her / toy / was / lost", grammar: "S + bitterly + V(ed)", collId: "b3-024" },
+    { vi: "Anh ấy cảm thấy vô cùng hổ thẹn về hành động của mình.", eng: "He felt deeply ashamed of his actions.", hint: "He / felt / of / his / actions", grammar: "S + felt + deeply + ashamed + of + N", collId: "b3-025" },
+    { vi: "Các bậc cha mẹ rất lo lắng về sự an toàn của con cái họ.", eng: "Parents are deeply concerned about their children's safety.", hint: "Parents / are / about / their / children's / safety", grammar: "S + be + deeply + concerned + about + N", collId: "b3-026" },
+    { vi: "Cả nước vô cùng bàng hoàng trước vụ tai nạn đó.", eng: "The whole country was deeply shocked by the accident.", hint: "The / whole / country / was / by / the / accident", grammar: "S + be + deeply + shocked + by + N", collId: "b3-027" },
+    { vi: "Tổ chức này vô cùng tận tâm với việc bảo vệ môi trường.", eng: "This organisation is deeply committed to protecting the environment.", hint: "This / organisation / is / to / protecting / the / environment", grammar: "S + be + deeply + committed + to + V-ing", collId: "b3-028" },
+    { vi: "Khán giả vô cùng cảm động trước câu chuyện của cô ấy.", eng: "The audience was deeply moved by her story.", hint: "The / audience / was / by / her / story", grammar: "S + be + deeply + moved + by + N", collId: "b3-029" },
+    { vi: "Nền kinh tế bị ảnh hưởng sâu sắc bởi cuộc khủng hoảng.", eng: "The economy was deeply affected by the crisis.", hint: "The / economy / was / by / the / crisis", grammar: "S + be + deeply + affected + by + N", collId: "b3-030" },
+    { vi: "Cô ấy đau lòng sâu sắc bởi những lời nói của bạn mình.", eng: "She was deeply hurt by her friend's words.", hint: "She / was / by / her / friend's / words", grammar: "S + be + deeply + hurt + by + N", collId: "b3-031" },
+    { vi: "Tôi vô cùng hối hận vì đã không nói lời tạm biệt.", eng: "I deeply regret not saying goodbye.", hint: "I / not / saying / goodbye", grammar: "S + deeply + regret(s) + V-ing", collId: "b3-032" },
+    { vi: "Gia đình bà ấy rất sùng đạo và đi lễ mỗi tuần.", eng: "Her family is deeply religious and attends mass every week.", hint: "Her / family / is / and / attends / mass / every / week", grammar: "S + be + deeply + adj", collId: "b3-033" },
+    { vi: "Anh ấy vô cùng bất hạnh trong cuộc hôn nhân của mình.", eng: "He is deeply unhappy in his marriage.", hint: "He / is / in / his / marriage", grammar: "S + be + deeply + adj", collId: "b3-034" },
+    { vi: "Những chiếc vé này rẻ đến mức vô lý vào dịp khuyến mãi.", eng: "These tickets are ridiculously cheap during the sale.", hint: "These / tickets / are / during / the / sale", grammar: "S + be + ridiculously + adj", collId: "b3-035" },
+    { vi: "Chiếc điện thoại này đắt vô lý so với những gì nó mang lại.", eng: "This phone is ridiculously expensive for what it offers.", hint: "This / phone / is / for / what / it / offers", grammar: "S + be + ridiculously + adj + for + N", collId: "b3-036" },
+    { vi: "Bài kiểm tra này dễ đến khó tin đối với học sinh giỏi.", eng: "This test is ridiculously easy for advanced students.", hint: "This / test / is / for / advanced / students", grammar: "S + be + ridiculously + adj + for + N", collId: "b3-037" },
+    { vi: "Mức lương khởi điểm ở đó thấp vô lý so với mặt bằng chung.", eng: "The starting salary there is ridiculously low compared to the average.", hint: "The / starting / salary / there / is / compared / to / the / average", grammar: "S + be + ridiculously + adj", collId: "b3-038" },
+    { vi: "Hàng đợi ở sân bay dài vô lý vào sáng nay.", eng: "The queue at the airport was ridiculously long this morning.", hint: "The / queue / at / the / airport / was / this / morning", grammar: "S + be + ridiculously + adj", collId: "b3-039" },
+    { vi: "Căn phòng khách sạn đó nhỏ vô lý so với giá tiền.", eng: "That hotel room was ridiculously small for the price.", hint: "That / hotel / room / was / for / the / price", grammar: "S + be + ridiculously + adj + for + N", collId: "b3-040" },
+    { vi: "Chúng tôi phải thức dậy sớm vô lý để bắt chuyến bay.", eng: "We had to wake up ridiculously early to catch the flight.", hint: "We / had / to / wake / up / to / catch / the / flight", grammar: "S + V + ridiculously + adv", collId: "b3-041" },
+    { vi: "Người dân địa phương phản đối kịch liệt dự án xây dựng này.", eng: "Local residents strongly oppose this construction project.", hint: "Local / residents / this / construction / project", grammar: "S + strongly + oppose(s) + O", collId: "b3-042" },
+    { vi: "Môi trường gia đình ảnh hưởng mạnh mẽ đến tính cách của trẻ.", eng: "Family environment strongly influences a child's personality.", hint: "Family / environment / a / child's / personality", grammar: "S + strongly + influence(s) + O", collId: "b3-043" },
+    { vi: "Tôi tin tưởng mạnh mẽ rằng giáo dục có thể thay đổi cuộc sống.", eng: "I strongly believe that education can change lives.", hint: "I / that / education / can / change / lives", grammar: "S + strongly + believe(s) + that + S + V", collId: "b3-044" },
+    { vi: "Người phát ngôn phủ nhận kịch liệt mọi cáo buộc.", eng: "The spokesperson strongly denies all the accusations.", hint: "The / spokesperson / all / the / accusations", grammar: "S + strongly + deny/denies + O", collId: "b3-045" },
+    { vi: "Tôi đặc biệt khuyên mọi người nên đến nhà hàng này.", eng: "I would strongly recommend this restaurant to everyone.", hint: "I / would / this / restaurant / to / everyone", grammar: "S + would + strongly + recommend + O", collId: "b3-046" },
+    { vi: "Phần lớn nhân viên ủng hộ mạnh mẽ chính sách làm việc từ xa.", eng: "Most employees strongly support the remote work policy.", hint: "Most / employees / the / remote / work / policy", grammar: "S + strongly + support(s) + O", collId: "b3-047" },
+    { vi: "Chính phủ lên án gay gắt hành vi bạo lực đó.", eng: "The government strongly condemned that act of violence.", hint: "The / government / that / act / of / violence", grammar: "S + strongly + condemn(ed) + O", collId: "b3-048" },
+    { vi: "Bác sĩ đề nghị mạnh mẽ rằng anh ấy nên nghỉ ngơi nhiều hơn.", eng: "The doctor strongly suggested that he rest more.", hint: "The / doctor / that / he / rest / more", grammar: "S + strongly + suggest(ed) + that + S + V", collId: "b3-049" },
+    { vi: "Tôi cảm thấy rõ rệt rằng chúng ta cần thay đổi kế hoạch.", eng: "I strongly feel that we need to change the plan.", hint: "I / that / we / need / to / change / the / plan", grammar: "S + strongly + feel(s) + that + S + V", collId: "b3-050" },
+    { vi: "Nhà nghiên cứu lập luận đanh thép rằng chính sách này sẽ thất bại.", eng: "The researcher strongly argues that this policy will fail.", hint: "The / researcher / that / this / policy / will / fail", grammar: "S + strongly + argue(s) + that + S + V", collId: "b3-051" },
+    { vi: "Nhiều cư dân phản đối mạnh mẽ kế hoạch xây dựng nhà máy mới.", eng: "Many residents strongly object to the new factory plan.", hint: "Many / residents / to / the / new / factory / plan", grammar: "S + strongly + object(s) + to + N", collId: "b3-052" }
+];
+
+let g4Queue = [], g4Pos = 0;
+function buildG4Queue() { 
+    // Lọc data viết câu theo list collocations đang được chọn
+    let filteredSData = sData.filter(d => filteredGameCollocations.some(c => c.collId === d.collId));
+    g4Queue = shuffleArr(filteredSData); 
+    g4Pos = 0; 
+}
+function loadG4() {
+    const g4Vi = document.getElementById('g4-vi');
+    const g4Vocab = document.getElementById('g4-vocab');
+    if (!g4Vi || !g4Vocab) return;
+    
+    if (g4Queue.length === 0) {
+        g4Vi.innerHTML = "Không có câu hỏi trong nhóm này.";
+        g4Vocab.textContent = "";
+        return;
+    }
+    if (g4Pos >= g4Queue.length) buildG4Queue();
+    let d = g4Queue[g4Pos];
+    g4Vi.innerHTML = d.vi;
+    g4Vocab.textContent = d.hint;
+    document.getElementById('g4-input').value = '';
+    const g4Hint = document.getElementById('g4-grammar-hint');
+    if(g4Hint) {
+        g4Hint.classList.add('hidden');
+        g4Hint.textContent = d.grammar;
+    }
+}
+const g4HintBtn = document.getElementById('g4-hint-btn');
+if (g4HintBtn) g4HintBtn.addEventListener('click', () => {
+    const hint = document.getElementById('g4-grammar-hint');
+    if(hint) hint.classList.toggle('hidden');
+});
+const g4CheckBtn = document.getElementById('g4-check-btn');
+if (g4CheckBtn) g4CheckBtn.addEventListener('click', () => {
+    if(g4Queue.length === 0) return;
+    const d = g4Queue[g4Pos];
+    if (document.getElementById('g4-input').value.trim().toLowerCase().replace('.', '') === d.eng.toLowerCase().replace('.', '')) {
+        showToast('Đúng!'); markGameAnswer(d.collId, true); g4Pos++; loadG4();
+    } else {
+        showToast('Chưa đúng cấu trúc!'); markGameAnswer(d.collId, false);
+    }
+});
+buildG4Queue(); loadG4();
+
+// ============== GAME 5: MƯA TỪ (COLLOCATION RAIN) ==============
+let dInt, rScore = 0, rLives = 3, aDrops = [], rSpd = 15000;
+const rCon = document.getElementById('rain-container'), rInp = document.getElementById('rain-input');
+const rainStartBtn = document.getElementById('rain-start-btn');
+
+if (rainStartBtn) rainStartBtn.addEventListener('click', () => {
+    if(filteredGameCollocations.length === 0) {
+        showToast("Không có từ nào trong danh sách đang chọn!");
+        return;
+    }
+    const overlay = document.getElementById('rain-start-overlay');
+    if(overlay) overlay.style.display = 'none';
+    if(rInp) { rInp.disabled = false; rInp.focus(); }
+    rScore = 0; rLives = 3;
+    aDrops.forEach(d => clearInterval(d.t));
+    if(rCon) rCon.querySelectorAll('.falling-word').forEach(e => e.remove());
+    aDrops = []; upRS();
+    rSpd = 15000;
+    clearInterval(dInt);
+    dInt = setInterval(crDrop, 20000);
+});
+
+function crDrop() {
+    if(filteredGameCollocations.length === 0 || !rCon) return;
+    let c = filteredGameCollocations[Math.floor(Math.random() * filteredGameCollocations.length)];
+    let el = document.createElement('div');
+    el.className = 'falling-word rain-word-bubble font-extrabold px-4 py-2 rounded-full text-lg';
+    el.textContent = c.vi;
+    el.style.left = `${Math.floor(Math.random() * 70) + 10}%`;
+    rCon.appendChild(el);
+    let fallTime = 30000 + Math.min(10000, c.eng.length * 400);
+    let p = -50, s = 500 / (fallTime / 50);
+    let m = setInterval(() => {
+        p += s; el.style.top = `${p}px`;
+        if (p >= 450) {
+            clearInterval(m);
+            if (rCon.contains(el)) { rCon.removeChild(el); rLives--; upRS(); if (rLives <= 0) stopG5(); }
+        }
+    }, 50);
+    aDrops.push({ el: el, t: m, txt: c.eng.toLowerCase(), id: c.collId });
+}
+
+function stopG5() {
+    clearInterval(dInt);
+    aDrops.forEach(d => clearInterval(d.t));
+    if(rCon) {
+        rCon.innerHTML = `<div class="absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center z-10 gap-3"><div class="text-5xl mb-1">💔</div><h4 class="text-white text-3xl mb-1 font-black">Hết Mạng!</h4><p class="text-blue-300 text-2xl mb-4 font-bold">Điểm: ${rScore}</p><button id="rain-restart-btn" class="px-7 py-3 bg-gradient-to-r from-blue-600 to-red-500 text-white font-black rounded-full shadow-lg hover:scale-105 transition-transform">🔄 Chơi Lại</button></div>`;
+    }
+    if(rInp) { rInp.disabled = true; rInp.value = ''; }
+    const restartBtn = document.getElementById('rain-restart-btn');
+    if (restartBtn) restartBtn.addEventListener('click', () => {
+        if(rCon) rCon.innerHTML = `<div id="rain-start-overlay" class="absolute inset-0 bg-slate-900/85 flex flex-col items-center justify-center z-10 gap-4"><p class="text-white/70 font-medium text-sm px-6 text-center">Gõ đúng nghĩa tiếng Việt trước khi từ rơi hết màn hình!</p><button id="rain-start-btn" class="px-8 py-3 bg-gradient-to-r from-blue-600 to-red-500 text-white font-black rounded-full shadow-lg hover:scale-105 text-lg transition-transform">🌧️ Bắt Đầu Chơi</button></div>`;
+        const newStart = document.getElementById('rain-start-btn');
+        if(newStart) newStart.addEventListener('click', () => {
+            if(filteredGameCollocations.length > 0) newStart.click();
+        });
+        if(filteredGameCollocations.length > 0 && newStart) newStart.click();
+    });
+}
+
+function upRS() {
+    const rs = document.getElementById('rain-score');
+    const rl = document.getElementById('rain-lives');
+    if(rs) rs.textContent = rScore;
+    if(rl) rl.textContent = '❤️'.repeat(Math.max(rLives, 0));
+}
+
+if (rInp) rInp.addEventListener('input', e => {
+    let v = e.target.value.trim().toLowerCase();
+    for (let i = 0; i < aDrops.length; i++) {
+        if (aDrops[i].txt === v) {
+            clearInterval(aDrops[i].t);
+            if (rCon && rCon.contains(aDrops[i].el)) rCon.removeChild(aDrops[i].el);
+            markGameAnswer(aDrops[i].id, true);
+            aDrops.splice(i, 1);
+            e.target.value = ''; rScore += 10;
+            if (rScore % 50 === 0) rSpd = Math.max(5000, rSpd - 2000);
+            upRS();
+            break;
+        }
+    }
+});
+
+// ============== GAME 6: PHÁT ÂM ==============
+let g6Cur = null;
+const SRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function nextG6() {
+    const w = document.getElementById('g6-word');
+    const m = document.getElementById('g6-meaning');
+    const s = document.getElementById('g6-status');
+    if (!w || !m || !s) return;
+    
+    if(filteredGameCollocations.length === 0) {
+        w.textContent = "Không có từ nào";
+        m.textContent = "";
+        return;
+    }
+    g6Cur = filteredGameCollocations[Math.floor(Math.random() * filteredGameCollocations.length)];
+    w.textContent = g6Cur.eng;
+    m.textContent = g6Cur.vi;
+    s.textContent = 'Nhấn Micro để nói';
+    s.className = 'inline-block text-sm font-bold text-slate-500 bg-slate-100 rounded-full px-5 py-2';
+}
+
+if (SRec && document.getElementById('g6-mic-btn')) {
+    const rec = new SRec();
+    rec.lang = 'en-US';
+    rec.interimResults = false;
+    document.getElementById('g6-mic-btn').addEventListener('click', () => {
+        if(!g6Cur) return;
+        try { rec.start(); } catch (e) {}
+        const s = document.getElementById('g6-status');
+        if(s) {
+            s.textContent = '🎤 Đang nghe...';
+            s.className = 'inline-block text-sm font-bold text-blue-600 bg-blue-50 rounded-full px-5 py-2 animate-pulse';
+        }
+    });
+    rec.onresult = (e) => {
+        let t = e.results[0][0].transcript.toLowerCase().replace(/[.,!?]/g, '');
+        let tg = g6Cur.eng.toLowerCase();
+        const s = document.getElementById('g6-status');
+        if (t.includes(tg) || tg.includes(t)) {
+            if(s) {
+                s.textContent = `Bạn nói: "${t}" - CHÍNH XÁC!`;
+                s.className = 'inline-block text-sm font-bold text-blue-600 bg-blue-50 rounded-full px-5 py-2';
+            }
+            markGameAnswer(g6Cur.collId, true);
+            setTimeout(nextG6, 2000);
+        } else {
+            if(s) {
+                s.textContent = `Bạn nói: "${t}" - SAI RỒI!`;
+                s.className = 'inline-block text-sm font-bold text-red-600 bg-red-50 rounded-full px-5 py-2';
+            }
+            markGameAnswer(g6Cur.collId, false);
+        }
+    };
+    rec.onerror = () => { 
+        const s = document.getElementById('g6-status');
+        if(s) s.textContent = 'Lỗi thu âm!'; 
+    };
+} else if (document.getElementById('g6-mic-btn')) {
+    document.getElementById('g6-mic-btn').addEventListener('click', () => {
+        const s = document.getElementById('g6-status');
+        if(s) s.textContent = 'Trình duyệt không hỗ trợ nhận diện giọng nói!';
+    });
+}
+nextG6();
+</script>
+
+
+<script>
+// --- L4 EXERCISES ---
+document.querySelectorAll('.ex4-1-click').forEach(el => {
+    el.addEventListener('click', function() {
+        this.classList.add('hidden');
+        let inp = this.nextElementSibling;
+        if(inp) {
+            inp.classList.remove('hidden');
+            inp.focus();
+        }
+    });
+});
+
+const chkBtnL4 = document.getElementById('check-answers-btn-l4');
+if (chkBtnL4) {
+    chkBtnL4.addEventListener('click', () => {
+        let correct = 0; let total = 6 + 6 + 6; // Ex1(6), Ex2(6), Ex3(6 dropdowns)
+        
+        // Ex 1
+        document.querySelectorAll('.ex4-1-input').forEach(inp => {
+            let ansArray = inp.getAttribute('data-ans').split('|');
+            let userVal = inp.value.trim().toLowerCase();
+            inp.classList.remove('border-slate-400', 'border-red-500', 'border-green-500', 'text-[#13456F]', 'text-red-600', 'text-green-700');
+            if(ansArray.includes(userVal)) {
+                inp.classList.add('border-green-500', 'text-green-700');
+                correct++;
+            } else {
+                inp.classList.add('border-red-500', 'text-red-600');
+            }
+        });
+
+        // Ex 2 & 3
+        document.querySelectorAll('.ex4-2-select, .ex4-3-select').forEach(sel => {
+            let ans = sel.getAttribute('data-ans');
+            let val = sel.value;
+            sel.classList.remove('border-[#13456F]', 'border-red-500', 'border-green-500', 'text-[#13456F]', 'text-red-600', 'text-green-700', 'border-dashed');
+            if(ans === val || (ans === 'make' && val === 'do;make') || (ans === 'do' && val === 'do;make' && sel.classList.contains('ex4-3-select'))) {
+                // Technically do;make is a tricky edgecase, but we accept exact matches based on prompt requirements
+                if(ans === val || val === 'do;make') {
+                    sel.classList.add('border-green-500', 'text-green-700', 'border-solid');
+                    correct++;
+                }
+            } else {
+                sel.classList.add('border-red-500', 'text-red-600', 'border-solid');
+            }
+        });
+
+        showToast(`Bạn trả lời đúng ${correct}/${total} ô trống!`);
+    });
+}
+
+// --- L4 GAMES (Updated for exact UI match) ---
+const collsL4 = [
+    { eng: "Make arrangements", vi: "Sắp xếp", id: "b4-001", adv: "Make", base: "arrangements" },
+    { eng: "Make a decision", vi: "Đưa ra quyết định", id: "b4-002", adv: "Make", base: "a decision" },
+    { eng: "Make a choice", vi: "Lựa chọn", id: "b4-003", adv: "Make", base: "a choice" },
+    { eng: "Make a change", vi: "Tạo ra thay đổi", id: "b4-004", adv: "Make", base: "a change" },
+    { eng: "Make an improvement", vi: "Cải tiến", id: "b4-005", adv: "Make", base: "an improvement" },
+    { eng: "Make progress", vi: "Tiến bộ", id: "b4-006", adv: "Make", base: "progress" },
+    { eng: "Make a mistake", vi: "Gây ra lỗi", id: "b4-007", adv: "Make", base: "a mistake" },
+    { eng: "Make a comment", vi: "Bình luận", id: "b4-008", adv: "Make", base: "a comment" },
+    { eng: "Make a phone call", vi: "Thực hiện cuộc gọi", id: "b4-009", adv: "Make", base: "a phone call" },
+    { eng: "Make an excuse", vi: "Biện minh", id: "b4-010", adv: "Make", base: "an excuse" },
+    { eng: "Make friends", vi: "Kết bạn", id: "b4-011", adv: "Make", base: "friends" },
+    { eng: "Make an effort", vi: "Nỗ lực", id: "b4-012", adv: "Make", base: "an effort" },
+    { eng: "Make a contribution", vi: "Đóng góp", id: "b4-013", adv: "Make", base: "a contribution" },
+    { eng: "Do the housework", vi: "Làm việc nhà", id: "b4-014", adv: "Do", base: "the housework" },
+    { eng: "Do your hair", vi: "Làm tóc", id: "b4-015", adv: "Do", base: "your hair" },
+    { eng: "Do your homework", vi: "Làm bài tập", id: "b4-016", adv: "Do", base: "your homework" },
+    { eng: "Do some work", vi: "Làm việc", id: "b4-017", adv: "Do", base: "some work" },
+    { eng: "Do an experiment", vi: "Làm thí nghiệm", id: "b4-018", adv: "Do", base: "an experiment" },
+    { eng: "Do exercises", vi: "Tập thể dục", id: "b4-019", adv: "Do", base: "exercises" },
+    { eng: "Do your best", vi: "Cố gắng hết sức", id: "b4-020", adv: "Do", base: "your best" },
+    { eng: "Do damage", vi: "Gây hư hại", id: "b4-021", adv: "Do", base: "damage" },
+    { eng: "Do harm", vi: "Gây hại", id: "b4-022", adv: "Do", base: "harm" },
+    { eng: "Do a favour", vi: "Giúp đỡ ai đó", id: "b4-023", adv: "Do", base: "a favour" }
+];
+
+const sDataL4 = [
+    { vi: "Tôi sẽ sắp xếp cho cuộc họp vào ngày mai.", eng: "I will make arrangements for the meeting tomorrow.", hint: "I / will / for / the / meeting / tomorrow", grammar: "S + will + make arrangements + for + N", collId: "b4-001" },
+    { vi: "Anh ấy cần đưa ra quyết định sớm.", eng: "He needs to make a decision soon.", hint: "He / needs / to / soon", grammar: "S + need(s) to + make a decision", collId: "b4-002" },
+    { vi: "Bạn phải lựa chọn giữa hai công việc.", eng: "You have to make a choice between the two jobs.", hint: "You / have / to / between / the / two / jobs", grammar: "S + have to + make a choice + between + N", collId: "b4-003" },
+    { vi: "Họ đã tạo ra thay đổi lớn trong thiết kế.", eng: "They made a big change in the design.", hint: "They / big / in / the / design", grammar: "S + made a (adj) change + in + N", collId: "b4-004" },
+    { vi: "Học sinh đã tiến bộ rất nhiều học kỳ này.", eng: "Students have made a lot of progress this semester.", hint: "Students / have / a / lot / of / this / semester", grammar: "S + have + made progress", collId: "b4-006" },
+    { vi: "Tôi sợ gây ra lỗi trong bài kiểm tra.", eng: "I am afraid of making a mistake in the test.", hint: "I / am / afraid / of / in / the / test", grammar: "be afraid of + making a mistake", collId: "b4-007" },
+    { vi: "Cô ấy đã thực hiện cuộc gọi cho sếp của mình.", eng: "She made a phone call to her boss.", hint: "She / to / her / boss", grammar: "S + made a phone call + to + O", collId: "b4-009" },
+    { vi: "Đừng biện minh nữa, hãy xin lỗi đi.", eng: "Don't make excuses anymore, just apologize.", hint: "Don't / anymore, / just / apologize", grammar: "Don't + make excuses", collId: "b4-010" },
+    { vi: "Anh ấy nỗ lực để học tiếng Anh mỗi ngày.", eng: "He makes an effort to learn English every day.", hint: "He / to / learn / English / every / day", grammar: "S + make(s) an effort + to + V", collId: "b4-012" },
+    { vi: "Mẹ tôi làm việc nhà mỗi cuối tuần.", eng: "My mother does the housework every weekend.", hint: "My / mother / every / weekend", grammar: "S + do(es) the housework", collId: "b4-014" },
+    { vi: "Học sinh nên làm bài tập trước khi đến lớp.", eng: "Students should do their homework before coming to class.", hint: "Students / should / their / before / coming / to / class", grammar: "S + should + do one's homework", collId: "b4-016" },
+    { vi: "Các nhà khoa học đang làm thí nghiệm trong phòng lab.", eng: "Scientists are doing an experiment in the lab.", hint: "Scientists / are / in / the / lab", grammar: "S + be + doing an experiment", collId: "b4-018" },
+    { vi: "Hãy cố gắng hết sức trong kỳ thi ngày mai nhé.", eng: "Do your best in the exam tomorrow.", hint: "in / the / exam / tomorrow", grammar: "Do your best", collId: "b4-020" },
+    { vi: "Cơn bão đã gây hư hại nặng nề cho ngôi làng.", eng: "The storm did a lot of damage to the village.", hint: "The / storm / a / lot / of / to / the / village", grammar: "S + did damage + to + N", collId: "b4-021" },
+    { vi: "Hút thuốc gây hại cho sức khỏe của bạn.", eng: "Smoking does harm to your health.", hint: "Smoking / to / your / health", grammar: "V-ing + does harm to + N", collId: "b4-022" },
+    { vi: "Bạn có thể giúp tôi một việc được không?", eng: "Can you do me a favour?", hint: "Can / you / me / ?", grammar: "Can you do me a favour?", collId: "b4-023" }
+];
+
+let filterL4 = [...collsL4];
+const selL4 = document.getElementById('game-filter-select-l4');
+if (selL4) {
+    selL4.addEventListener('change', e => {
+        let v = e.target.value;
+        filterL4 = v === 'all' ? [...collsL4] : collsL4.filter(c => c.adv === v);
+        
+        // Reset games
+        if(typeof initMatchL4 === 'function') initMatchL4(); 
+        if(typeof buildG2L4 === 'function') buildG2L4(); 
+        if(typeof buildG3L4 === 'function') buildG3L4();
+        if(typeof buildG4L4 === 'function') { buildG4L4(); loadG4L4(); }
+        
+        if(typeof dIntL4 !== 'undefined') clearInterval(dIntL4); 
+        if(typeof aDropsL4 !== 'undefined' && aDropsL4) {
+            aDropsL4.forEach(d=>clearInterval(d.t)); 
+            aDropsL4=[];
+        }
+        let rConL4 = document.getElementById('rain-container-l4');
+        if(rConL4) rConL4.querySelectorAll('.falling-word').forEach(el => el.remove());
+        let rInpL4 = document.getElementById('rain-input-l4');
+        if(rInpL4) { rInpL4.disabled=true; rInpL4.value=''; }
+        let overlay = document.getElementById('rain-start-overlay-l4');
+        if(overlay) overlay.style.display = 'flex';
+        
+        if(typeof nextG6L4 === 'function') nextG6L4();
+        showToast(`Đã lọc: ${v === 'all' ? 'Toàn bộ' : 'Nhóm ' + v}`);
+    });
+}
+
+document.querySelectorAll('.game-tab-btn-l4').forEach(btn => {
+    btn.addEventListener('click', e => {
+        document.querySelectorAll('.game-tab-btn-l4').forEach(b => b.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        document.querySelectorAll('.game-panel-l4').forEach(p => p.classList.add('hidden'));
+        
+        let targetId = e.currentTarget.dataset.target;
+        let targetEl = document.getElementById(targetId);
+        if(targetEl) targetEl.classList.remove('hidden');
+        
+        if (targetId === 'game-2-l4' && typeof buildG2L4 === 'function') { buildG2L4(); }
+        if (targetId === 'game-3-l4' && typeof buildG3L4 === 'function') { buildG3L4(); }
+        if (targetId === 'game-4-l4' && typeof buildG4L4 === 'function') { buildG4L4(); loadG4L4(); }
+    });
+});
+
+let s1l4=null, s2l4=null, s3l4=null;
+function initMatchL4() {
+    let m1=document.getElementById('match-col-1-l4'), m2=document.getElementById('match-col-2-l4'), m3=document.getElementById('match-col-3-l4');
+    if(!m1 || !m2 || !m3) return;
+    let a=[...new Set(filterL4.map(i=>i.adv))], b=[...filterL4].sort(()=>Math.random()-0.5), v=[...filterL4].sort(()=>Math.random()-0.5);
+    
+    m1.innerHTML = a.map(x=>`<button class="col-btn-l4 col-btn w-full bg-blue-50 border border-blue-200 text-blue-800 p-3 rounded-xl mb-2.5 font-bold shadow-sm hover:border-blue-400 hover:shadow-md" data-t="1" data-v="${x}">${x}</button>`).join('');
+    m2.innerHTML = b.map(x=>`<button class="col-btn-l4 col-btn w-full bg-blue-50 border border-blue-200 text-blue-800 p-3 rounded-xl mb-2.5 font-bold shadow-sm hover:border-blue-400 hover:shadow-md" data-t="2" data-v="${x.base}" data-id="${x.id}">${x.base}</button>`).join('');
+    m3.innerHTML = v.map(x=>`<button class="col-btn-l4 col-btn w-full bg-red-50 border border-red-200 text-red-800 p-3 rounded-xl mb-2.5 text-sm font-bold shadow-sm hover:border-red-400 hover:shadow-md" data-t="3" data-v="${x.vi}">${x.vi}</button>`).join('');
+    
+    document.querySelectorAll('.col-btn-l4').forEach(btn=>btn.addEventListener('click', e=>{
+        let t=e.currentTarget.dataset.t;
+        document.querySelectorAll(`#match-col-${t}-l4 .col-btn-l4:not(.correct)`).forEach(b=>b.classList.remove('selected'));
+        e.currentTarget.classList.add('selected');
+        if(t=='1') s1l4=e.currentTarget; if(t=='2') s2l4=e.currentTarget; if(t=='3') s3l4=e.currentTarget;
+        if(s1l4&&s2l4&&s3l4) {
+            if(filterL4.some(c=>c.adv===s1l4.dataset.v && c.base===s2l4.dataset.v && c.vi===s3l4.dataset.v)) {
+                s2l4.classList.add('correct'); s3l4.classList.add('correct');
+                if(window.markCollocationAnswer) window.markCollocationAnswer(s2l4.dataset.id, true);
+                s2l4=s3l4=null; showToast('Đúng!');
+            } else {
+                s1l4.classList.remove('selected'); s2l4.classList.remove('selected'); s3l4.classList.remove('selected');
+                s1l4=s2l4=s3l4=null; showToast('Sai!');
+            }
+        }
+    }));
+}
+if(document.getElementById('match-col-1-l4')) initMatchL4();
+
+function shuf(a) { let x=[...a]; for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]} return x; }
+
+// Game 2
+let g2QL4=[], g2PosL4=0, g2CL4=null;
+function buildG2L4(){ g2QL4=shuf(filterL4); g2PosL4=0; nextG2L4(); }
+function nextG2L4(){ 
+    if(g2PosL4>=g2QL4.length) buildG2L4(); 
+    g2CL4=g2QL4[g2PosL4++]; 
+    const md = document.getElementById('g2-meaning-l4');
+    const mi = document.getElementById('g2-input-l4');
+    const mh = document.getElementById('g2-hint-display-l4');
+    if(md) md.textContent=g2CL4 ? g2CL4.vi : ''; 
+    if(mi) mi.value=''; 
+    if(mh) mh.textContent=''; 
+}
+const g2ChkBtnL4 = document.getElementById('g2-check-btn-l4');
+if (g2ChkBtnL4) {
+    g2ChkBtnL4.addEventListener('click',()=>{
+        if(!g2CL4) return;
+        const mi = document.getElementById('g2-input-l4');
+        if(mi && mi.value.trim().toLowerCase()===g2CL4.eng.toLowerCase()){ 
+            showToast('Tuyệt!'); if(window.markCollocationAnswer) window.markCollocationAnswer(g2CL4.id, true); nextG2L4(); 
+        }
+        else { showToast('Sai!'); if(window.markCollocationAnswer) window.markCollocationAnswer(g2CL4.id, false); }
+    });
+}
+const g2HntBtnL4 = document.getElementById('g2-hint-btn-l4');
+if (g2HntBtnL4) {
+    g2HntBtnL4.addEventListener('click',()=>{ 
+        if(g2CL4) {
+            let s=g2CL4.eng, h=Array(s.length).fill('_'), r=[];
+            while(r.length<3 && r.length<s.replace(/ /g,'').length){let x=Math.floor(Math.random()*s.length);if(s[x]!==' '&&!r.includes(x))r.push(x);}
+            for(let i=0;i<s.length;i++){if(s[i]===' ')h[i]=' '; if(r.includes(i))h[i]=s[i];}
+            const hd = document.getElementById('g2-hint-display-l4');
+            if(hd) hd.textContent=h.join('');
+        }
+    });
+}
+
+// Game 3
+let g3QL4=[], g3PosL4=0, g3CL4=null;
+function buildG3L4(){ g3QL4=shuf(filterL4); g3PosL4=0; nextG3L4(); }
+function nextG3L4(){ 
+    if(g3PosL4>=g3QL4.length) buildG3L4(); 
+    g3CL4=g3QL4[g3PosL4++]; 
+    const inp = document.getElementById('g3-input-l4');
+    const hd = document.getElementById('g3-hint-display-l4');
+    if(inp) inp.value=''; 
+    if(hd) hd.textContent=''; 
+}
+const g3LstBtnL4 = document.getElementById('g3-listen-btn-l4');
+if(g3LstBtnL4) {
+    g3LstBtnL4.addEventListener('click',()=>{ 
+        if(g3CL4){let u=new SpeechSynthesisUtterance(g3CL4.eng); u.lang='en-US'; window.speechSynthesis.speak(u);} 
+    });
+}
+const g3ChkBtnL4 = document.getElementById('g3-check-btn-l4');
+if(g3ChkBtnL4) {
+    g3ChkBtnL4.addEventListener('click',()=>{
+        if(!g3CL4) return;
+        const inp = document.getElementById('g3-input-l4');
+        if(inp && inp.value.trim().toLowerCase()===g3CL4.eng.toLowerCase()){ 
+            showToast('Chuẩn!'); if(window.markCollocationAnswer) window.markCollocationAnswer(g3CL4.id, true); nextG3L4(); 
+        }
+        else { showToast('Sai!'); if(window.markCollocationAnswer) window.markCollocationAnswer(g3CL4.id, false); }
+    });
+}
+const g3HntBtnL4 = document.getElementById('g3-hint-btn-l4');
+if(g3HntBtnL4) {
+    g3HntBtnL4.addEventListener('click',()=>{ 
+        if(g3CL4) {
+            const hd = document.getElementById('g3-hint-display-l4');
+            if(hd) hd.textContent=g3CL4.vi; 
+        }
+    });
+}
+buildG2L4(); buildG3L4();
+
+// Game 4
+let g4QL4=[], g4PosL4=0;
+function buildG4L4() { 
+    let fSData = sDataL4.filter(d => filterL4.some(c => c.id === d.collId));
+    g4QL4 = shuf(fSData); 
+    g4PosL4 = 0; 
+}
+function loadG4L4() {
+    const elVi = document.getElementById('g4-vi-l4');
+    const elVocab = document.getElementById('g4-vocab-l4');
+    if(!elVi || !elVocab) return;
+    
+    if (g4QL4.length === 0) {
+        elVi.innerHTML = "Không có câu hỏi trong nhóm này.";
+        elVocab.textContent = "";
+        return;
+    }
+    if (g4PosL4 >= g4QL4.length) buildG4L4();
+    let d = g4QL4[g4PosL4];
+    elVi.innerHTML = d.vi;
+    elVocab.textContent = d.hint;
+    document.getElementById('g4-input-l4').value = '';
+    const hnt = document.getElementById('g4-grammar-hint-l4');
+    if(hnt) {
+        hnt.classList.add('hidden');
+        hnt.textContent = d.grammar;
+    }
+}
+const g4HntBtnL4 = document.getElementById('g4-hint-btn-l4');
+if(g4HntBtnL4) {
+    g4HntBtnL4.addEventListener('click', () => {
+        const hnt = document.getElementById('g4-grammar-hint-l4');
+        if(hnt) hnt.classList.toggle('hidden');
+    });
+}
+const g4ChkBtnL4 = document.getElementById('g4-check-btn-l4');
+if(g4ChkBtnL4) {
+    g4ChkBtnL4.addEventListener('click', () => {
+        if(g4QL4.length === 0) return;
+        const d = g4QL4[g4PosL4];
+        const inp = document.getElementById('g4-input-l4');
+        if (inp && inp.value.trim().toLowerCase().replace('.', '') === d.eng.toLowerCase().replace('.', '')) {
+            showToast('Đúng!'); if(window.markCollocationAnswer) window.markCollocationAnswer(d.collId, true); g4PosL4++; loadG4L4();
+        } else {
+            showToast('Chưa đúng cấu trúc!'); if(window.markCollocationAnswer) window.markCollocationAnswer(d.collId, false);
+        }
+    });
+}
+buildG4L4(); loadG4L4();
+
+// Game 5
+let dIntL4, rScoreL4=0, rLivesL4=3, aDropsL4=[], rConL4=document.getElementById('rain-container-l4'), rInpL4=document.getElementById('rain-input-l4'), rSpdL4=15000;
+let rainStartBtnL4 = document.getElementById('rain-start-btn-l4');
+if(rainStartBtnL4) {
+    rainStartBtnL4.addEventListener('click', ()=>{
+        if(filterL4.length===0){showToast("Không có từ!");return;}
+        const overlay = document.getElementById('rain-start-overlay-l4');
+        if(overlay) overlay.style.display='none';
+        if(rInpL4) { rInpL4.disabled=false; rInpL4.focus(); }
+        rScoreL4=0; rLivesL4=3; upRSL4();
+        rSpdL4=15000; aDropsL4.forEach(d=>clearInterval(d.t)); 
+        if(rConL4) rConL4.querySelectorAll('.falling-word').forEach(e=>e.remove()); 
+        aDropsL4=[];
+        clearInterval(dIntL4); dIntL4=setInterval(crDropL4, 20000);
+    });
+}
+function crDropL4() {
+    if(filterL4.length===0 || !rConL4) return;
+    let c=filterL4[Math.floor(Math.random()*filterL4.length)];
+    let el=document.createElement('div'); el.className='falling-word rain-word-bubble font-extrabold px-4 py-2 rounded-full text-lg'; el.textContent=c.vi; el.style.left=Math.floor(Math.random()*70)+10+'%';
+    rConL4.appendChild(el); 
+    let fallTimeL4 = 30000 + Math.min(10000, c.eng.length * 400); let p=-50, s=500/(fallTimeL4/50);
+    let m=setInterval(()=>{ 
+        p+=s; el.style.top=p+'px'; 
+        if(p>450){clearInterval(m);if(rConL4.contains(el))rConL4.removeChild(el); rLivesL4--; upRSL4(); if(rLivesL4<=0) stopG5L4();}
+    }, 50);
+    aDropsL4.push({el:el,t:m,txt:c.eng.toLowerCase(),id:c.id});
+}
+function stopG5L4(){
+    clearInterval(dIntL4); aDropsL4.forEach(d=>clearInterval(d.t)); aDropsL4=[]; 
+    if(rInpL4) rInpL4.disabled=true;
+    if(rConL4) {
+        rConL4.innerHTML=`<div class="absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center z-10"><div class="text-5xl mb-1">💔</div><h4 class="text-white text-3xl mb-1 font-black">Hết Mạng!</h4><p class="text-blue-300 text-2xl mb-4 font-bold">Điểm: ${rScoreL4}</p><button id="rain-restart-btn-l4" class="px-7 py-3 bg-gradient-to-r from-blue-600 to-red-500 text-white font-black rounded-full shadow-lg hover:scale-105 transition-transform">🔄 Chơi Lại</button></div>`;
+    }
+    let restartBtn = document.getElementById('rain-restart-btn-l4');
+    if(restartBtn) restartBtn.addEventListener('click', ()=>{
+        if(rConL4) rConL4.innerHTML = `<div id="rain-start-overlay-l4" class="absolute inset-0 bg-slate-900/85 flex flex-col items-center justify-center z-10 gap-4"><button id="rain-start-btn-l4" class="px-8 py-3 bg-gradient-to-r from-blue-600 to-red-500 text-white font-black rounded-full shadow-lg hover:scale-105 text-lg transition-transform">🌧️ Bắt Đầu Chơi</button></div>`;
+        const nBtn = document.getElementById('rain-start-btn-l4');
+        if(nBtn) nBtn.addEventListener('click', ()=>{ if(filterL4.length>0 && rainStartBtnL4) rainStartBtnL4.click(); });
+        if(filterL4.length>0 && rainStartBtnL4) rainStartBtnL4.click();
+    });
+}
+function upRSL4(){ 
+    const rs = document.getElementById('rain-score-l4');
+    const rl = document.getElementById('rain-lives-l4');
+    if(rs) rs.textContent=rScoreL4; 
+    if(rl) rl.textContent='❤️'.repeat(Math.max(rLivesL4,0)); 
+}
+if(rInpL4) {
+    rInpL4.addEventListener('input', e=>{
+        let v=e.target.value.trim().toLowerCase();
+        for(let i=0;i<aDropsL4.length;i++){
+            if(aDropsL4[i].txt===v) {
+                clearInterval(aDropsL4[i].t); if(rConL4 && rConL4.contains(aDropsL4[i].el)) rConL4.removeChild(aDropsL4[i].el);
+                if(window.markCollocationAnswer) window.markCollocationAnswer(aDropsL4[i].id, true);
+                aDropsL4.splice(i,1); e.target.value=''; rScoreL4+=10; 
+                if(rScoreL4%50===0) rSpdL4=Math.max(5000,rSpdL4-2000);
+                upRSL4(); break;
+            }
+        }
+    });
+}
+
+// Game 6
+let g6CL4=null;
+function nextG6L4(){ 
+    const w = document.getElementById('g6-word-l4');
+    const m = document.getElementById('g6-meaning-l4');
+    const s = document.getElementById('g6-status-l4');
+    if(!w || !m || !s) return;
+    
+    if(filterL4.length===0){w.textContent="Không có từ"; m.textContent=""; return;}
+    g6CL4=filterL4[Math.floor(Math.random()*filterL4.length)]; 
+    w.textContent=g6CL4.eng; 
+    m.textContent=g6CL4.vi; 
+    s.textContent='Nhấn Micro để nói'; 
+    s.className = 'inline-block text-sm font-bold text-slate-500 bg-slate-100 rounded-full px-5 py-2';
+}
+if(window.SpeechRecognition || window.webkitSpeechRecognition){
+    let rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)(); rec.lang='en-US'; rec.interimResults=false;
+    const mb = document.getElementById('g6-mic-btn-l4');
+    if(mb) {
+        mb.addEventListener('click',()=>{ 
+            try{rec.start();}catch(e){} 
+            const s = document.getElementById('g6-status-l4');
+            if(s) {
+                s.textContent='🎤 Đang nghe...'; 
+                s.className = 'inline-block text-sm font-bold text-blue-600 bg-blue-50 rounded-full px-5 py-2 animate-pulse';
+            }
+        });
+    }
+    rec.onresult=e=>{ 
+        let t=e.results[0][0].transcript.toLowerCase().replace(/[.,!?]/g, ''); 
+        let tg=g6CL4.eng.toLowerCase();
+        const s = document.getElementById('g6-status-l4');
+        if(t.includes(tg) || tg.includes(t)){ 
+            if(s) {
+                s.textContent=`Bạn nói: "${t}" - CHÍNH XÁC!`; 
+                s.className = 'inline-block text-sm font-bold text-blue-600 bg-blue-50 rounded-full px-5 py-2';
+            }
+            if(window.markCollocationAnswer) window.markCollocationAnswer(g6CL4.id, true); setTimeout(nextG6L4,2000);
+        } else {
+            if(s) {
+                s.textContent=`Bạn nói: "${t}" - SAI RỒI!`; 
+                s.className = 'inline-block text-sm font-bold text-red-600 bg-red-50 rounded-full px-5 py-2';
+            }
+            if(window.markCollocationAnswer) window.markCollocationAnswer(g6CL4.id, false);
+        } 
+    }
+    rec.onerror=()=> {
+        const s = document.getElementById('g6-status-l4');
+        if(s) s.textContent='Lỗi thu âm!';
+    };
+} else if(document.getElementById('g6-mic-btn-l4')){
+    document.getElementById('g6-mic-btn-l4').addEventListener('click',()=>{
+        const s = document.getElementById('g6-status-l4');
+        if(s) s.textContent='Trình duyệt không hỗ trợ!';
+    });
+}
+nextG6L4();
+</script>
+
+
+<script>
+// ================= GLOBAL COLLOCATIONS SECTION =================
+document.addEventListener("DOMContentLoaded", function() {
+    const allGlobalColls = [
+        ...(typeof collocationsData !== 'undefined' ? collocationsData.map(c => ({...c, lesson: 3, adv: c.adv || c.eng.split(' ')[0]})) : []),
+        ...(typeof collsL4 !== 'undefined' ? collsL4.map(c => ({...c, lesson: 4, adv: c.adv || c.eng.split(' ')[0]})) : [])
+    ];
+    let currentGlobalScope = ['all'];
+    let filteredGlobalColls = [...allGlobalColls];
+
+    // 1. Render Global List
+    function renderGlobalCollsList() {
+        const container = document.getElementById('global-collocations-list');
+        if(!container) return;
+        const groups = {};
+        allGlobalColls.forEach(c => {
+            const key = `Bài ${c.lesson} - Nhóm ${c.adv}`;
+            if(!groups[key]) groups[key] = [];
+            groups[key].push(c);
+        });
+        
+        let html = '';
+        for(let key in groups) {
+            html += `<div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h3 class="text-xl font-bold text-red-600 mb-4 border-b border-slate-100 pb-2">${key}</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-3">
+                    ${groups[key].map(c => `
+                        <div class="flex flex-col border-b border-dashed border-slate-200 pb-2">
+                            <span class="font-bold text-[#13456F]">${c.eng}</span>
+                            <span class="text-slate-600 text-sm">${c.vi}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>`;
+        }
+        container.innerHTML = html;
+    }
+    renderGlobalCollsList();
+
+    // Game Scope Change — multi-select dropdown (chọn 1 hoặc nhiều bài)
+    const scopeBtn = document.getElementById('global-game-scope-btn');
+    const scopePanel = document.getElementById('global-game-scope-panel');
+    const scopeLabel = document.getElementById('global-game-scope-label');
+    const scopeApplyBtn = document.getElementById('global-game-scope-apply');
+    const scopeOpts = document.querySelectorAll('.global-game-scope-opt');
+    const lessonNames = { '3': 'Bài 3', '4': 'Bài 4' };
+
+    if (scopeBtn) {
+        scopeBtn.addEventListener('click', () => {
+            if(scopePanel) scopePanel.classList.toggle('hidden');
+        });
+        document.addEventListener('click', (e) => {
+            if (scopePanel && scopeBtn && !scopePanel.contains(e.target) && !scopeBtn.contains(e.target)) {
+                scopePanel.classList.add('hidden');
+            }
+        });
+    }
+
+    // "Tất cả" loại trừ các lựa chọn riêng lẻ và ngược lại
+    scopeOpts.forEach(opt => {
+        opt.addEventListener('change', () => {
+            const allOpt = document.querySelector('.global-game-scope-opt[value="all"]');
+            if (opt.value === 'all' && opt.checked) {
+                scopeOpts.forEach(o => { if (o.value !== 'all') o.checked = false; });
+            } else if (opt.value !== 'all' && opt.checked) {
+                if(allOpt) allOpt.checked = false;
+            }
+            const anyChecked = Array.from(scopeOpts).some(o => o.checked);
+            if (!anyChecked && allOpt) allOpt.checked = true;
+        });
+    });
+
+    function applyGlobalScope() {
+        const checked = Array.from(scopeOpts).filter(o => o.checked).map(o => o.value);
+        if (checked.length === 0 || checked.includes('all')) {
+            currentGlobalScope = ['all'];
+            filteredGlobalColls = [...allGlobalColls];
+            if(scopeLabel) scopeLabel.textContent = 'Tất cả bài học';
+        } else {
+            currentGlobalScope = checked;
+            filteredGlobalColls = allGlobalColls.filter(c => checked.includes(String(c.lesson)));
+            if(scopeLabel) scopeLabel.textContent = checked.map(c => lessonNames[c] || `Bài ${c}`).join(' + ');
+        }
+        resetGlobalGames();
+        if(scopePanel) scopePanel.classList.add('hidden');
+    }
+    if (scopeApplyBtn) scopeApplyBtn.addEventListener('click', applyGlobalScope);
+
+    // Tab switching
+    document.querySelectorAll('.gg-tab-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+            document.querySelectorAll('.gg-tab-btn').forEach(b => {
+                b.classList.remove('active', 'bg-white/20', 'text-white', 'shadow-sm');
+                b.classList.add('bg-white/5', 'text-slate-300');
+            });
+            e.currentTarget.classList.remove('bg-white/5', 'text-slate-300');
+            e.currentTarget.classList.add('active', 'bg-white/20', 'text-white', 'shadow-sm');
+            
+            document.querySelectorAll('.gg-panel').forEach(p => p.classList.add('hidden'));
+            const tar = document.getElementById(e.currentTarget.dataset.target);
+            if(tar) tar.classList.remove('hidden');
+        });
+    });
+
+    // 2. Global Game: Typing (Letter by letter, no hints)
+    let ggTypeWord = null;
+    function nextGGType() {
+        if(filteredGlobalColls.length===0) return;
+        ggTypeWord = filteredGlobalColls[Math.floor(Math.random() * filteredGlobalColls.length)];
+        const vi = document.getElementById('gg-type-vi');
+        const inp = document.getElementById('gg-type-input');
+        const dis = document.getElementById('gg-type-display');
+        const act = document.getElementById('gg-type-actions');
+        
+        if(vi) vi.textContent = ggTypeWord.vi;
+        if(inp) {
+            inp.value = '';
+            inp.disabled = false;
+        }
+        if(dis) dis.innerHTML = '';
+        if(act) act.classList.add('hidden');
+    }
+    const inp1 = document.getElementById('gg-type-input');
+    if(inp1) inp1.addEventListener('input', e => {
+        if(!ggTypeWord) return;
+        const target = ggTypeWord.eng;
+        const val = e.target.value;
+        let html = '';
+        let isWrong = false;
+        for(let i=0; i<val.length; i++) {
+            const ch = val[i] === ' ' ? '&nbsp;' : val[i];
+            if(target[i] && val[i].toLowerCase() === target[i].toLowerCase()) {
+                html += `<span class="text-blue-500">${ch}</span>`;
+            } else {
+                html += `<span class="text-red-500 bg-red-100 rounded">${ch}</span>`;
+                isWrong = true;
+            }
+        }
+        const dis = document.getElementById('gg-type-display');
+        if(dis) dis.innerHTML = html;
+        if(val.length === target.length && !isWrong) {
+            e.target.disabled = true;
+            const act = document.getElementById('gg-type-actions');
+            if(act) act.classList.remove('hidden');
+        }
+    });
+    document.querySelectorAll('.gg-rate-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            if (ggTypeWord && typeof window.recordStreakActivity === 'function') {
+                window.recordStreakActivity(ggTypeWord.id, e.currentTarget.dataset.rating);
+            }
+            nextGGType();
+        });
+    });
+
+    // 3. Global Game: Listen & Type
+    let ggListenWord = null;
+    function nextGGListen() {
+        if(filteredGlobalColls.length===0) return;
+        ggListenWord = filteredGlobalColls[Math.floor(Math.random() * filteredGlobalColls.length)];
+        const inp = document.getElementById('gg-listen-input');
+        const dis = document.getElementById('gg-listen-display');
+        const act = document.getElementById('gg-listen-actions');
+        
+        if(inp) { inp.value = ''; inp.disabled = false; }
+        if(dis) dis.innerHTML = '';
+        if(act) act.classList.add('hidden');
+    }
+    function playGGListen() {
+        if(ggListenWord) {
+            let u = new SpeechSynthesisUtterance(ggListenWord.eng);
+            u.lang = 'en-US';
+            window.speechSynthesis.speak(u);
+        }
+    }
+    const lBtn = document.getElementById('gg-listen-btn');
+    if(lBtn) lBtn.addEventListener('click', playGGListen);
+    
+    const inp2 = document.getElementById('gg-listen-input');
+    if(inp2) inp2.addEventListener('input', e => {
+        if(!ggListenWord) return;
+        const target = ggListenWord.eng;
+        const val = e.target.value;
+        let html = '';
+        let isWrong = false;
+        for(let i=0; i<val.length; i++) {
+            const ch = val[i] === ' ' ? '&nbsp;' : val[i];
+            if(target[i] && val[i].toLowerCase() === target[i].toLowerCase()) {
+                html += `<span class="text-blue-500">${ch}</span>`;
+            } else {
+                html += `<span class="text-red-500 bg-red-100 rounded">${ch}</span>`;
+                isWrong = true;
+            }
+        }
+        const dis = document.getElementById('gg-listen-display');
+        if(dis) dis.innerHTML = html;
+        if(val.length === target.length && !isWrong) {
+            e.target.disabled = true;
+            const act = document.getElementById('gg-listen-actions');
+            if(act) act.classList.remove('hidden');
+        }
+    });
+    document.querySelectorAll('.gg-rate-btn-l').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            if (ggListenWord && typeof window.recordStreakActivity === 'function') {
+                window.recordStreakActivity(ggListenWord.id, e.currentTarget.dataset.rating);
+            }
+            nextGGListen();
+        });
+    });
+
+    // 4. Global Game: Paragraph
+    const ggParas = [
+        {
+            vi: "Tôi hoàn toàn tin tưởng rằng nhà hàng này rất đáng được khuyên dùng. Nó rẻ đến mức vô lý nhưng chất lượng thì rất thành công.",
+            req: ["utterly convinced", "highly recommended", "ridiculously cheap", "highly successful"]
+        },
+        {
+            vi: "Sau khi chuyển đến thành phố mới, cô ấy cảm thấy hoàn toàn cô đơn. Căn phòng nhỏ vô lý so với giá tiền. Cô ấy vô cùng thất vọng.",
+            req: ["utterly alone", "ridiculously small", "bitterly disappointed"]
+        },
+        {
+            vi: "Cả nước vô cùng bàng hoàng khi biết quyết định rất gây tranh cãi của anh ấy. Tôi đã nỗ lực giải thích nhưng anh ta vẫn chỉ trích gay gắt kế hoạch.",
+            req: ["deeply shocked", "highly controversial", "make an effort", "bitterly criticise"]
+        }
+    ];
+    let ggParaCur = null;
+    function nextGGPara() {
+        ggParaCur = ggParas[Math.floor(Math.random() * ggParas.length)];
+        const vi = document.getElementById('gg-para-vi');
+        const inp = document.getElementById('gg-para-input');
+        const res = document.getElementById('gg-para-result');
+        if(vi) vi.textContent = ggParaCur.vi;
+        if(inp) inp.value = '';
+        if(res) res.innerHTML = '';
+    }
+    const pcBtn = document.getElementById('gg-para-check');
+    if(pcBtn) pcBtn.addEventListener('click', () => {
+        if(!ggParaCur) return;
+        const inp = document.getElementById('gg-para-input');
+        if(!inp) return;
+        const text = inp.value.toLowerCase();
+        let resHtml = '';
+        let allFound = true;
+        ggParaCur.req.forEach(r => {
+            if(text.includes(r.toLowerCase())) {
+                resHtml += `<div class="text-blue-600 flex items-center gap-2">✅ Đã dùng đúng: <b>${r}</b></div>`;
+            } else {
+                resHtml += `<div class="text-red-600 flex items-center gap-2">❌ Thiếu collocation: <b>${r}</b></div>`;
+                allFound = false;
+            }
+        });
+        if(allFound) {
+            resHtml += `<div class="mt-4 text-blue-600 font-black text-lg">Tuyệt vời! Bạn đã vận dụng đủ collocation.</div>`;
+            if (typeof window.recordStreakActivity === 'function') {
+                ggParaCur.req.forEach(r => window.recordStreakActivity('para-' + r, 'good'));
+            }
+            setTimeout(nextGGPara, 4000);
+        }
+        const res = document.getElementById('gg-para-result');
+        if(res) res.innerHTML = resHtml;
+    });
+
+    // 5. Global Game: Mưa Từ (5s drop, 25-30s fall)
+    let ggRainInt, ggRainScore=0, ggRainLives=3, ggDrops=[];
+    const ggRCon = document.getElementById('gg-rain-container');
+    const ggRInp = document.getElementById('gg-rain-input');
+
+    const rsBtn = document.getElementById('gg-rain-start');
+    if(rsBtn) rsBtn.addEventListener('click', () => {
+        if(filteredGlobalColls.length===0) return;
+        const overlay = document.getElementById('gg-rain-overlay');
+        if(overlay) overlay.style.display = 'none';
+        if(ggRInp) { ggRInp.disabled = false; ggRInp.focus(); ggRInp.value = ''; }
+        ggRainScore=0; ggRainLives=3; upGGRS();
+        ggDrops.forEach(d => clearInterval(d.t));
+        if(ggRCon) ggRCon.querySelectorAll('.gg-falling').forEach(e => e.remove());
+        ggDrops = [];
+        clearInterval(ggRainInt);
+        ggRainInt = setInterval(crGGDrop, 5000);
+        crGGDrop();
+    });
+
+    function crGGDrop() {
+        if(filteredGlobalColls.length===0 || !ggRCon) return;
+        let c = filteredGlobalColls[Math.floor(Math.random() * filteredGlobalColls.length)];
+        let el = document.createElement('div');
+        el.className = 'gg-falling absolute font-black px-5 py-2.5 rounded-full text-white bg-gradient-to-r from-blue-600 to-red-600 shadow-xl text-lg border border-white/20';
+        el.textContent = c.vi;
+        el.style.left = Math.floor(Math.random()*60)+10+'%';
+        ggRCon.appendChild(el);
+        
+        let fallTime = 25000 + Math.min(5000, c.eng.length * 200); // 25-30 seconds
+        let p = -50, s = 450 / (fallTime/50);
+        let m = setInterval(() => {
+            p += s; el.style.top = p + 'px';
+            if(p > 450) {
+                clearInterval(m);
+                if(ggRCon.contains(el)) {
+                    ggRCon.removeChild(el); ggRainLives--; upGGRS();
+                    if(ggRainLives <= 0) stopGGRain();
+                }
+            }
+        }, 50);
+        ggDrops.push({el:el, t:m, txt: c.eng.toLowerCase(), id: c.id});
+    }
+
+    function stopGGRain() {
+        clearInterval(ggRainInt); ggDrops.forEach(d=>clearInterval(d.t)); ggDrops=[];
+        if(ggRInp) ggRInp.disabled=true;
+        if(ggRCon) {
+            ggRCon.innerHTML = `<div id="gg-rain-overlay" class="absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center z-10 backdrop-blur-sm"><div class="text-6xl mb-2">💔</div><h4 class="text-white text-3xl mb-1 font-black">Hết Mạng!</h4><p class="text-red-500 text-2xl mb-6 font-bold">Điểm: ${ggRainScore}</p><button id="gg-rain-restart" class="px-8 py-3.5 bg-red-600 text-white font-black rounded-full hover:scale-105 transition-transform text-lg">🔄 Chơi Lại</button></div>`;
+        }
+        const restart = document.getElementById('gg-rain-restart');
+        if(restart) restart.addEventListener('click', () => {
+            if(ggRCon) ggRCon.innerHTML = `<div id="gg-rain-overlay" class="absolute inset-0 flex items-center justify-center bg-slate-900/80 z-10 backdrop-blur-sm"><button id="gg-rain-start" class="px-8 py-3.5 bg-gradient-to-r from-blue-600 to-red-600 text-white font-black text-lg rounded-full shadow-lg hover:scale-105 transition-transform">🌧 Bắt Đầu Mưa</button></div>`;
+            const ns = document.getElementById('gg-rain-start');
+            if(ns) ns.addEventListener('click', () => { ns.click(); });
+            if(ns) ns.click();
+        });
+    }
+
+    function upGGRS() {
+        const rs = document.getElementById('gg-rain-score');
+        const rl = document.getElementById('gg-rain-lives');
+        if(rs) rs.textContent = ggRainScore;
+        if(rl) rl.textContent = '❤️'.repeat(Math.max(ggRainLives,0));
+    }
+
+    if(ggRInp) ggRInp.addEventListener('input', e => {
+        let v = e.target.value.trim().toLowerCase();
+        for(let i=0; i<ggDrops.length; i++) {
+            if(ggDrops[i].txt === v) {
+                clearInterval(ggDrops[i].t);
+                if(ggRCon && ggRCon.contains(ggDrops[i].el)) ggRCon.removeChild(ggDrops[i].el);
+                if (typeof window.recordStreakActivity === 'function') {
+                    window.recordStreakActivity(ggDrops[i].id, 'good');
+                }
+                ggDrops.splice(i,1); e.target.value=''; ggRainScore+=10; upGGRS();
+                break;
+            }
+        }
+    });
+
+    function resetGlobalGames() {
+        nextGGType();
+        nextGGListen();
+        nextGGPara();
+    }
+
+    // =================================================================
+    // 6. STREAK SYSTEM — theo dõi ngày học liên tiếp thật (localStorage)
+    // =================================================================
+    const STREAK_KEY = 'collocationStreakActivity';
+    const MS_PER_MIN = 60 * 1000;
+    // Thời gian quy ước cho mỗi loại thẻ học, dùng để cộng vào "Total" / "Past Week"
+    const SECONDS_PER_CARD = 20;
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function dateKey(d) { return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
+    function todayKey() { return dateKey(new Date()); }
+
+    function loadStreakData() {
+        try {
+            return JSON.parse(localStorage.getItem(STREAK_KEY)) || {};
+        } catch (e) {
+            return {};
+        }
+    }
+    function saveStreakData(data) {
+        localStorage.setItem(STREAK_KEY, JSON.stringify(data));
+    }
+
+    // Gọi hàm này mỗi khi người học hoàn thành 1 collocation (đúng / đã phân loại)
+    // collId: định danh collocation; rating: 'again' | 'hard' | 'good' | 'easy' (chỉ dùng để log, không bắt buộc)
+    window.recordStreakActivity = function (collId, rating) {
+        const data = loadStreakData();
+        const key = todayKey();
+        if (!data[key]) data[key] = { count: 0, seconds: 0, ids: {} };
+        const day = data[key];
+        day.count += 1;
+        day.seconds += SECONDS_PER_CARD;
+        day.ids[collId] = (day.ids[collId] || 0) + 1;
+        saveStreakData(data);
+        renderStreakUI();
+    };
+
+    // Tháng hiện đang hiển thị trên heatmap (mặc định = tháng hiện tại)
+    let streakViewDate = new Date();
+
+    function getMonthMatrix(viewDate) {
+        // Trả về danh sách các ngày (Date) thuộc tháng viewDate, đệm đầu/cuối để đủ tuần (Mon-Sun)
+        const year = viewDate.getFullYear();
+        const month = viewDate.getMonth();
+        const firstDay = new Date(year, month, 1);
+        const lastDay = new Date(year, month + 1, 0);
+
+        // Chuyển Chủ nhật (0) thành 7 để tuần bắt đầu từ Thứ 2
+        const firstWeekday = firstDay.getDay() === 0 ? 7 : firstDay.getDay();
+        const startPad = firstWeekday - 1;
+
+        const days = [];
+        for (let i = 0; i < startPad; i++) days.push(null);
+        for (let d = 1; d <= lastDay.getDate(); d++) days.push(new Date(year, month, d));
+        while (days.length % 7 !== 0) days.push(null);
+        return days;
+    }
+
+    function colorForCount(count) {
+        if (!count || count <= 0) return 'bg-[#3f3f46]';
+        if (count <= 3) return 'bg-[#fca5a5]';
+        if (count <= 8) return 'bg-[#f87171]';
+        if (count <= 15) return 'bg-[#ef4444]';
+        if (count <= 25) return 'bg-[#dc2626]';
+        return 'bg-[#b91c1c]';
+    }
+
+    const MONTH_NAMES_VI = ['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
+
+    function renderHeatmapForMonth(viewDate, data) {
+        const hm = document.getElementById('streak-heatmap');
+        if (!hm) return;
+        const days = getMonthMatrix(viewDate);
+        const todayK = todayKey();
+
+        let html = '';
+        for (let c = 0; c < days.length / 7; c++) {
+            html += `<div class="flex flex-col gap-1.5">`;
+            for (let r = 0; r < 7; r++) {
+                const d = days[c * 7 + r];
+                if (!d) {
+                    html += `<div class="w-3.5 h-3.5"></div>`;
+                    continue;
+                }
+                const k = dateKey(d);
+                const count = (data[k] && data[k].count) || 0;
+                const isToday = k === todayK;
+                const ring = isToday ? 'ring-2 ring-white' : '';
+                html += `<div class="w-3.5 h-3.5 rounded-sm ${colorForCount(count)} ${ring} hover:ring-2 hover:ring-slate-300 cursor-pointer transition-all" title="${k}: ${count} collocations"></div>`;
+            }
+            html += `</div>`;
+        }
+        hm.innerHTML = html;
+
+        const label = document.getElementById('streak-month-label');
+        if (label) label.textContent = `${MONTH_NAMES_VI[viewDate.getMonth()]} ${viewDate.getFullYear()}`;
+    }
+
+    function computeStreaks(data) {
+        const sortedKeys = Object.keys(data).sort();
+        if (sortedKeys.length === 0) return { longest: 0, current: 0 };
+
+        let longest = 0, run = 0, prevDate = null;
+        sortedKeys.forEach(k => {
+            const d = new Date(k + 'T00:00:00');
+            if (prevDate) {
+                const diffDays = Math.round((d - prevDate) / (24*60*60*1000));
+                run = diffDays === 1 ? run + 1 : 1;
+            } else {
+                run = 1;
+            }
+            longest = Math.max(longest, run);
+            prevDate = d;
+        });
+
+        // Current streak: đi ngược từ hôm nay (hoặc hôm qua nếu hôm nay chưa học)
+        let current = 0;
+        let cursor = new Date();
+        cursor.setHours(0,0,0,0);
+        // Nếu hôm nay chưa có dữ liệu, vẫn cho phép chuỗi tính từ hôm qua (chưa bị mất streak)
+        if (!data[dateKey(cursor)]) {
+            cursor.setDate(cursor.getDate() - 1);
+        }
+        while (data[dateKey(cursor)]) {
+            current += 1;
+            cursor.setDate(cursor.getDate() - 1);
+        }
+        return { longest, current };
+    }
+
+    function renderStreakUI() {
+        const data = loadStreakData();
+        renderHeatmapForMonth(streakViewDate, data);
+
+        const allKeys = Object.keys(data);
+        const totalColls = allKeys.reduce((sum, k) => sum + (data[k].count || 0), 0);
+        const totalSeconds = allKeys.reduce((sum, k) => sum + (data[k].seconds || 0), 0);
+
+        const now = new Date();
+        const weekAgo = new Date(now); weekAgo.setDate(now.getDate() - 6);
+        let weekSeconds = 0;
+        for (let d = new Date(weekAgo); d <= now; d.setDate(d.getDate() + 1)) {
+            const k = dateKey(d);
+            if (data[k]) weekSeconds += data[k].seconds || 0;
+        }
+
+        // Số ngày kể từ ngày học đầu tiên (để tính % ngày đã học và trung bình/ngày)
+        let daysLearnedPct = 0, dailyAvg = 0;
+        if (allKeys.length > 0) {
+            const firstDate = new Date(allKeys.sort()[0] + 'T00:00:00');
+            const today0 = new Date(); today0.setHours(0,0,0,0);
+            const totalSpan = Math.max(1, Math.round((today0 - firstDate) / (24*60*60*1000)) + 1);
+            daysLearnedPct = Math.round((allKeys.length / totalSpan) * 100);
+            dailyAvg = Math.round(totalColls / allKeys.length);
+        }
+
+        const { longest, current } = computeStreaks(data);
+
+        const fmtTime = (secs) => {
+            if (secs < 60) return `${secs} giây`;
+            const mins = Math.round(secs / 60);
+            if (mins < 60) return `${mins} phút`;
+            const hrs = (mins / 60).toFixed(1);
+            return `${hrs} giờ`;
+        };
+
+        const elTotalTime = document.getElementById('streak-total-time');
+        const elWeekTime = document.getElementById('streak-week-time');
+        const elTotalColls = document.getElementById('streak-total-colls');
+        const elDailyAvg = document.getElementById('streak-daily-avg');
+        const elDaysLearned = document.getElementById('streak-days-learned');
+        const elLongest = document.getElementById('streak-longest');
+        const elCurrent = document.getElementById('streak-current');
+
+        if (elTotalTime) elTotalTime.textContent = fmtTime(totalSeconds);
+        if (elWeekTime) elWeekTime.textContent = fmtTime(weekSeconds);
+        if (elTotalColls) elTotalColls.textContent = totalColls;
+        if (elDailyAvg) elDailyAvg.textContent = `${dailyAvg} collocations`;
+        if (elDaysLearned) elDaysLearned.textContent = `${daysLearnedPct}%`;
+        if (elLongest) elLongest.textContent = `${longest} ngày`;
+        if (elCurrent) elCurrent.textContent = `${current} ngày`;
+    }
+
+    const prevMonthBtn = document.getElementById('streak-prev-month');
+    const nextMonthBtn = document.getElementById('streak-next-month');
+    const todayMonthBtn = document.getElementById('streak-today-month');
+    if (prevMonthBtn) prevMonthBtn.addEventListener('click', () => {
+        streakViewDate = new Date(streakViewDate.getFullYear(), streakViewDate.getMonth() - 1, 1);
+        renderStreakUI();
+    });
+    if (nextMonthBtn) nextMonthBtn.addEventListener('click', () => {
+        streakViewDate = new Date(streakViewDate.getFullYear(), streakViewDate.getMonth() + 1, 1);
+        renderStreakUI();
+    });
+    if (todayMonthBtn) todayMonthBtn.addEventListener('click', () => {
+        streakViewDate = new Date();
+        renderStreakUI();
+    });
+
+    renderStreakUI();
+
+    // Init first time
+    setTimeout(resetGlobalGames, 500);
+});
+</script>
+</body>
+</html>

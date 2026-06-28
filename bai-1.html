@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nền tảng học tiếng Anh</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo 22062026.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ukBlue: '#012169',
+                        ukRed: '#C8102E',
+                        lessonRed: '#DF2A20',
+                        lessonIndigo: '#29206A',
+                        navyBlue: '#13456F',
+                        goldYellow: '#F8C914',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Nền chấm bi */
+        .bg-notebook {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Hiệu ứng kính mờ */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(1, 33, 105, 0.1);
+        }
+
+        /* Tùy chỉnh kéo thả và tương tác bài tập */
+        .word-chip {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .word-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(19, 69, 111, 0.15);
+        }
+
+        /* Bài 2: Không gợi ý */
+        .ex2-word {
+            cursor: pointer;
+            transition: all 0.2s;
+            padding: 0;
+            border-bottom: 2px solid transparent;
+        }
+        .ex2-word.selected {
+            background: rgba(255,255,255,0.3);
+            border-bottom-color: #13456F; /* Đã đồng bộ xanh dương */
+            font-weight: bold;
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+
+        .svg-line-container {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 10;
+            overflow: visible;
+        }
+        .match-item {
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+            user-select: none;
+            background: white;
+            border: 2px solid #e2e8f0; /* Xám nhạt */
+        }
+        .match-item:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(19,69,111,0.15);
+            border-color: #13456F !important;
+        }
+        .match-item.active {
+            background: #13456F;
+            color: white;
+            border-color: #13456F;
+            transform: scale(1.03);
+        }
+        .match-item.matched {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #1e293b;
+        }
+        .drop-zone {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 120px;
+            height: 36px;
+            border: 2px dashed #94a3b8;
+            border-radius: 8px;
+            margin: 0 8px;
+            vertical-align: middle;
+            background: #f1f5f9;
+            transition: all 0.2s;
+        }
+        .drop-zone.drag-over {
+            border-color: #13456F;
+            background: #e2e8f0;
+        }
+        .drop-zone .drag-item {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            box-shadow: none;
+            border-radius: 6px;
+        }
+        
+        .bento-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.05);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-notebook font-sans text-slate-800 antialiased overflow-x-hidden">
+
+    <header class="fixed top-0 left-0 w-full z-50 px-4 py-4 md:px-8 transition-all duration-400 pt-6 md:pt-8 bg-notebook/90 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            
+            <a href="#" class="transition-transform hover:scale-105 block">
+                <img src="logo.png" alt="Logo" class="h-10 md:h-12 object-contain" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNDAiPjx0ZXh0IHk9IjIwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjAiPkxPR088L3RleHQ+PC9zdmc+'">
+            </a>
+
+            <div class="flex items-center space-x-4 glass-panel rounded-full px-4 py-2">
+                <button class="relative group p-2 text-orange-500 hover:text-orange-600 transition-colors" title="Chuỗi ngày học">
+                    <i class="fa-solid fa-fire text-lg"></i>
+                    <span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-orange-100 text-[10px] font-bold">7</span>
+                </button>
+                <button class="p-2 text-ukBlue hover:text-ukRed transition-colors" title="Thống kê">
+                    <i class="fa-solid fa-chart-simple text-lg"></i>
+                </button>
+                <a href="#main-content" class="p-2 text-ukBlue hover:text-ukRed transition-colors" title="Tải xuống">
+                    <i class="fa-solid fa-download text-lg"></i>
+                </a>
+                <button class="p-2 text-ukBlue hover:text-ukRed transition-colors relative" title="Thông báo">
+                    <i class="fa-solid fa-bell text-lg"></i>
+                    <span class="absolute top-1.5 right-1.5 flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-ukRed opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-ukRed"></span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 pt-36 pb-24 animate-fade-in-up">
+        
+        <div class="w-full mx-auto bg-[#F4F7FB] rounded-2xl p-5 mb-10 border border-slate-200/60 shadow-sm">
+            <div class="flex justify-between items-center mb-6">
+                <a href="intermediate.html" class="flex items-center gap-3 text-[#1C3B5E] font-bold text-lg hover:text-ukBlue transition-colors">
+                    <i class="fa-solid fa-chevron-left text-sm"></i>
+                    <span>Lộ trình</span>
+                </a>
+                <div class="bg-[#FFE9E9] text-[#1C3B5E] px-4 py-1.5 rounded-full font-bold text-sm tracking-wide">
+                    Bài 01 / 56
+                </div>
+            </div>
+            
+            <div class="w-full h-2.5 bg-[#E2E8F0] rounded-full overflow-hidden relative">
+                <div class="absolute top-0 left-0 h-full w-[3%] bg-gradient-to-r from-ukBlue to-ukRed rounded-full"></div>
+            </div>
+        </div>
+
+        <div class="text-center mb-12">
+            <p class="text-sm md:text-base font-bold text-[#64748B] tracking-[0.2em] uppercase mb-2">
+                Phần 1 &middot; Tìm hiểu về Collocation
+            </p>
+            <h1 class="text-5xl md:text-7xl lg:text-[5rem] font-black text-ukRed tracking-tight uppercase">
+                Khái niệm và Phân loại Collocations
+            </h1>
+        </div>
+
+        <div class="flex justify-center mb-12">
+            <div class="inline-flex bg-white p-1.5 rounded-full shadow-sm border border-slate-200">
+                <button id="tab-lesson" class="px-6 py-2.5 rounded-full font-bold text-ukBlue bg-[#E8F0FE] flex items-center gap-2 transition-all duration-300">
+                    <i class="fa-regular fa-lightbulb"></i> Bài học
+                </button>
+                <button id="tab-exercise" class="px-6 py-2.5 rounded-full font-bold text-slate-400 hover:text-ukBlue flex items-center gap-2 transition-all duration-300 bg-transparent">
+                    <i class="fa-solid fa-pen"></i> Bài tập
+                </button>
+                <button id="tab-flashcard" class="px-6 py-2.5 rounded-full font-bold text-slate-400 hover:text-ukBlue flex items-center gap-2 transition-all duration-300 bg-transparent">
+                    <i class="fa-solid fa-layer-group"></i> Học Collocations
+                </button>
+            </div>
+        </div>
+
+        <section id="lesson-content" class="bg-transparent">
+            
+            <div class="mb-14">
+                <div class="inline-flex items-center bg-lessonRed text-white rounded-full px-5 py-2 font-black text-xl mb-6 shadow-md tracking-wide">
+                    <span class="mr-3 border-r-2 border-white/50 pr-3">I</span> Collocation là gì ?
+                </div>
+                
+                <div class="text-[1.1rem] text-slate-900 space-y-4 leading-relaxed">
+                    <p><strong class="font-bold">Collocation</strong> là cách mà các từ thường đi kèm với nhau một cách tự nhiên trong ngôn ngữ, tạo thành những cụm từ quen thuộc đối với người dùng.</p>
+                    <p>Nói một cách đơn giản, <strong class="font-bold">collocation</strong> là sự kết hợp từ vựng tự nhiên, giúp người học diễn đạt trôi chảy, chính xác và giống người bản ngữ hơn. Việc sử dụng đúng collocations khiến câu vẫn trở nên tự nhiên, tránh cảm giác gượng gạo dù ngữ pháp vẫn đúng.</p>
+                    
+                    <p class="text-[1.15rem] font-bold mt-6 mb-2">Tại sao cần học ?</p>
+                    <p>Nếu học từ đơn lẻ sẽ dẫn đến tình trạng ghép từ theo kiểu "<strong class="font-bold">word-by-word</strong>", làm cho câu không được tự nhiên và người nghe bản xứ sẽ cảm thấy rất lạ.</p>
+                </div>
+
+                <div class="mt-8 bg-white border border-slate-100 rounded-[2rem] shadow-sm p-6 md:p-10 max-w-4xl mx-auto">
+                    <h4 class="text-[#104085] font-black uppercase text-sm tracking-[0.15em] mb-8">Ví dụ so sánh</h4>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <div class="text-[#8BA4C7] font-black uppercase text-xs mb-4 tracking-wider">Trong tiếng Việt</div>
+                            <div class="space-y-4">
+                                <div class="bg-[#F2F7FF] text-[#1D60D6] font-bold px-5 py-3.5 rounded-xl border border-blue-100/50">
+                                    Con mèo mun, con chó mực
+                                </div>
+                                <div class="bg-[#FFF3F3] text-[#F04444] font-bold px-5 py-3.5 rounded-xl border border-red-100/50 relative">
+                                    Con chó mun, con mèo mực
+                                    <div class="absolute top-1/2 left-4 right-4 h-[2px] bg-[#F04444] -translate-y-1/2 opacity-70"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="text-[#8BA4C7] font-black uppercase text-xs mb-4 tracking-wider">Trong tiếng Anh</div>
+                            <div class="space-y-4">
+                                <div class="bg-[#F2F7FF] text-[#1D60D6] font-bold px-5 py-3.5 rounded-xl border border-blue-100/50">
+                                    Fast cars
+                                </div>
+                                <div class="bg-[#FFF3F3] text-[#F04444] font-bold px-5 py-3.5 rounded-xl border border-red-100/50 relative">
+                                    Quick cars
+                                    <div class="absolute top-1/2 left-4 right-4 h-[2px] bg-[#F04444] -translate-y-1/2 opacity-70"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-10">
+                <div class="inline-flex items-center bg-lessonIndigo text-white rounded-full px-5 py-2 font-black text-xl mb-8 shadow-md tracking-wide">
+                    <span class="mr-3 border-r-2 border-white/30 pr-3">II</span> Các dạng collocations phổ biến
+                </div>
+                
+                <p class="text-[1.1rem] text-slate-900 mb-10 leading-relaxed max-w-4xl">Collocations có thể được phân loại theo kiểu <strong class="font-bold">kết hợp từ vựng</strong> như sau:</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-14">
+                    
+                    <div>
+                        <div class="flex items-center text-lessonIndigo font-black text-xl mb-6 tracking-wide">
+                            <i class="fa-solid fa-location-arrow -rotate-45 text-base mr-3 text-lessonIndigo/70"></i> ADJ + NOUN
+                        </div>
+                        <div class="space-y-6">
+                            <div class="flex items-center flex-wrap gap-4">
+                                <div class="flex shadow-sm">
+                                    <div class="bg-lessonIndigo text-white rounded-l-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonRed uppercase absolute top-1">adj</span>
+                                        <span class="text-lg font-bold mt-3">Heavy</span>
+                                    </div>
+                                    <div class="bg-lessonRed text-white rounded-r-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonIndigo uppercase absolute top-1">noun</span>
+                                        <span class="text-lg font-bold mt-3">rain</span>
+                                    </div>
+                                </div>
+                                <div class="text-[1.1rem] text-slate-700 ml-1">: mưa nặng hạt</div>
+                            </div>
+                            <div class="flex items-center flex-wrap gap-4">
+                                <div class="flex shadow-sm">
+                                    <div class="bg-lessonIndigo text-white rounded-l-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonRed uppercase absolute top-1">adj</span>
+                                        <span class="text-lg font-bold mt-3">Bright</span>
+                                    </div>
+                                    <div class="bg-lessonRed text-white rounded-r-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonIndigo uppercase absolute top-1">noun</span>
+                                        <span class="text-lg font-bold mt-3">colour</span>
+                                    </div>
+                                </div>
+                                <div class="text-[1.1rem] text-slate-700 ml-1">: Màu sắc tươi sáng</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center text-lessonIndigo font-black text-xl mb-6 tracking-wide">
+                            <i class="fa-solid fa-location-arrow -rotate-45 text-base mr-3 text-lessonIndigo/70"></i> NOUN + NOUN
+                        </div>
+                        <div class="space-y-6">
+                            <div class="flex items-center flex-wrap gap-4">
+                                <div class="flex shadow-sm">
+                                    <div class="bg-lessonIndigo text-white rounded-l-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonRed uppercase absolute top-1">noun</span>
+                                        <span class="text-lg font-bold mt-3">food</span>
+                                    </div>
+                                    <div class="bg-lessonRed text-white rounded-r-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonIndigo uppercase absolute top-1">noun</span>
+                                        <span class="text-lg font-bold mt-3">additives</span>
+                                    </div>
+                                </div>
+                                <div class="text-[1.1rem] text-slate-700 ml-1">: chất bảo quản thực phẩm</div>
+                            </div>
+                            <div class="flex items-center flex-wrap gap-4">
+                                <div class="flex shadow-sm">
+                                    <div class="bg-lessonIndigo text-white rounded-l-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonRed uppercase absolute top-1">noun</span>
+                                        <span class="text-lg font-bold mt-3">sales</span>
+                                    </div>
+                                    <div class="bg-lessonRed text-white rounded-r-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonIndigo uppercase absolute top-1">noun</span>
+                                        <span class="text-lg font-bold mt-3">manager</span>
+                                    </div>
+                                </div>
+                                <div class="text-[1.1rem] text-slate-700 ml-1">: giám đốc kinh doanh</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center text-lessonIndigo font-black text-xl mb-6 tracking-wide">
+                            <i class="fa-solid fa-location-arrow -rotate-45 text-base mr-3 text-lessonIndigo/70"></i> NOUN + VERB
+                        </div>
+                        <div class="space-y-6">
+                            <div class="flex items-center flex-wrap gap-4">
+                                <div class="flex shadow-sm">
+                                    <div class="bg-lessonRed text-white rounded-l-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonIndigo uppercase absolute top-1">noun</span>
+                                        <span class="text-lg font-bold mt-3">Dogs</span>
+                                    </div>
+                                    <div class="bg-lessonIndigo text-white rounded-r-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonRed uppercase absolute top-1">verb</span>
+                                        <span class="text-lg font-bold mt-3">bark</span>
+                                    </div>
+                                </div>
+                                <div class="text-[1.1rem] text-slate-700 ml-1">: chó sủa</div>
+                            </div>
+                            <div class="flex items-center flex-wrap gap-4">
+                                <div class="flex shadow-sm">
+                                    <div class="bg-lessonRed text-white rounded-l-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonIndigo uppercase absolute top-1">noun</span>
+                                        <span class="text-lg font-bold mt-3">face</span>
+                                    </div>
+                                    <div class="bg-lessonIndigo text-white rounded-r-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonRed uppercase absolute top-1">verb</span>
+                                        <span class="text-lg font-bold mt-3">darkens</span>
+                                    </div>
+                                </div>
+                                <div class="text-[1.1rem] text-slate-700 ml-1">: mặt mũi tối sầm</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center text-lessonIndigo font-black text-xl mb-6 tracking-wide">
+                            <i class="fa-solid fa-location-arrow -rotate-45 text-base mr-3 text-lessonIndigo/70"></i> VERB + ADVERB
+                        </div>
+                        <div class="space-y-6">
+                            <div class="flex items-center flex-wrap gap-4">
+                                <div class="flex shadow-sm">
+                                    <div class="bg-lessonIndigo text-white rounded-l-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonRed uppercase absolute top-1">verb</span>
+                                        <span class="text-lg font-bold mt-3">Pulled</span>
+                                    </div>
+                                    <div class="bg-lessonRed text-white rounded-r-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonIndigo uppercase absolute top-1">adverb</span>
+                                        <span class="text-lg font-bold mt-3">steadily</span>
+                                    </div>
+                                </div>
+                                <div class="text-[1.1rem] text-slate-700 ml-1">: Kéo đều đặn</div>
+                            </div>
+                            <div class="flex items-center flex-wrap gap-4">
+                                <div class="flex shadow-sm">
+                                    <div class="bg-lessonIndigo text-white rounded-l-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonRed uppercase absolute top-1">verb</span>
+                                        <span class="text-lg font-bold mt-3">Placed</span>
+                                    </div>
+                                    <div class="bg-lessonRed text-white rounded-r-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonIndigo uppercase absolute top-1">adverb</span>
+                                        <span class="text-lg font-bold mt-3">gently</span>
+                                    </div>
+                                </div>
+                                <div class="text-[1.1rem] text-slate-700 ml-1">: Đặt nhẹ nhàng</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center text-lessonIndigo font-black text-xl mb-6 tracking-wide">
+                            <i class="fa-solid fa-location-arrow -rotate-45 text-base mr-3 text-lessonIndigo/70"></i> VERB + PREP. PHRASE
+                        </div>
+                        <div class="space-y-6">
+                            <div class="flex items-center flex-wrap gap-4">
+                                <div class="flex shadow-sm">
+                                    <div class="bg-lessonIndigo text-white rounded-l-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonRed uppercase absolute top-1">verb</span>
+                                        <span class="text-lg font-bold mt-3">Burst</span>
+                                    </div>
+                                    <div class="bg-lessonRed text-white rounded-r-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[110px]">
+                                        <span class="text-[10px] font-black text-lessonIndigo uppercase absolute top-1">prep. phrase</span>
+                                        <span class="text-[1.1rem] font-bold mt-3 text-center leading-tight">into tears</span>
+                                    </div>
+                                </div>
+                                <div class="text-[1.1rem] text-slate-700 ml-1">: Bật khóc</div>
+                            </div>
+                            <div class="flex items-center flex-wrap gap-4">
+                                <div class="flex shadow-sm">
+                                    <div class="bg-lessonIndigo text-white rounded-l-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonRed uppercase absolute top-1">verb</span>
+                                        <span class="text-lg font-bold mt-3">Filled</span>
+                                    </div>
+                                    <div class="bg-lessonRed text-white rounded-r-xl px-5 py-3 relative flex flex-col items-center justify-center min-w-[120px]">
+                                        <span class="text-[10px] font-black text-lessonIndigo uppercase absolute top-1">prep. phrase</span>
+                                        <span class="text-[1.1rem] font-bold mt-3 text-center leading-tight">with horror</span>
+                                    </div>
+                                </div>
+                                <div class="text-[1.1rem] text-slate-700 ml-1">: Đầy sự kinh dị</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center text-lessonIndigo font-black text-xl mb-6 tracking-wide">
+                            <i class="fa-solid fa-location-arrow -rotate-45 text-base mr-3 text-lessonIndigo/70"></i> ADVERB + ADJECTIVE
+                        </div>
+                        <div class="space-y-6">
+                            <div class="flex items-center flex-wrap gap-4">
+                                <div class="flex shadow-sm">
+                                    <div class="bg-lessonRed text-white rounded-l-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonIndigo uppercase absolute top-1">adverb</span>
+                                        <span class="text-lg font-bold mt-3">Happily</span>
+                                    </div>
+                                    <div class="bg-lessonIndigo text-white rounded-r-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonRed uppercase absolute top-1">adj</span>
+                                        <span class="text-lg font-bold mt-3">married</span>
+                                    </div>
+                                </div>
+                                <div class="text-[1.1rem] text-slate-700 ml-1">: Kết hôn hạnh phúc</div>
+                            </div>
+                            <div class="flex items-center flex-wrap gap-4">
+                                <div class="flex shadow-sm">
+                                    <div class="bg-lessonRed text-white rounded-l-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonIndigo uppercase absolute top-1">adverb</span>
+                                        <span class="text-lg font-bold mt-3">Fully</span>
+                                    </div>
+                                    <div class="bg-lessonIndigo text-white rounded-r-xl px-6 py-3 relative flex flex-col items-center justify-center min-w-[100px]">
+                                        <span class="text-[10px] font-black text-lessonRed uppercase absolute top-1">adj</span>
+                                        <span class="text-lg font-bold mt-3">aware</span>
+                                    </div>
+                                </div>
+                                <div class="text-[1.1rem] text-slate-700 ml-1">: Nhận thức rõ ràng</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="mt-20 bg-gradient-to-br from-[#F0F5FF] to-white border border-blue-100 rounded-[2rem] p-8 md:p-12 text-center flex flex-col items-center justify-center gap-4 shadow-sm relative overflow-hidden">
+                <i class="fa-solid fa-graduation-cap absolute -right-8 -bottom-8 text-9xl text-blue-50 opacity-50 rotate-[-15deg]"></i>
+                <i class="fa-solid fa-star absolute -left-4 -top-4 text-6xl text-yellow-50 opacity-50 rotate-[20deg]"></i>
+
+                <div class="w-20 h-20 bg-white text-yellow-500 rounded-full flex items-center justify-center text-4xl mb-2 shadow-sm border border-slate-100 relative z-10">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-black text-ukBlue relative z-10">Hoàn thành bài học!</h3>
+                <p class="text-slate-600 font-medium text-lg max-w-md relative z-10">
+                    Bạn đã nắm vững lý thuyết. Hãy chuyển sang phần bài tập để thực hành ngay nhé!
+                </p>
+                <button onclick="document.getElementById('tab-exercise').click()" class="mt-6 px-10 py-4 bg-ukBlue text-white font-bold rounded-2xl flex items-center justify-center gap-3 hover:bg-blue-900 transition-all duration-300 transform hover:-translate-y-1 shadow-lg relative z-10 text-lg">
+                    Làm bài tập <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+        </section>
+
+        <section id="exercise-content" class="hidden animate-fade-in-up">
+            
+            <div class="bento-card p-6 md:p-10 mb-10">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 rounded-full bg-navyBlue text-white flex items-center justify-center font-bold text-xl mr-4 shadow-md">1</div>
+                    <h2 class="text-2xl font-black text-navyBlue">Make ten collocations from the words in the box.</h2>
+                </div>
+                <p class="text-slate-500 mb-6 italic"><i class="fa-solid fa-circle-info mr-1"></i> Hướng dẫn: Nhấp chọn 2 từ để tạo thành một cặp Collocation đúng.</p>
+                
+                <div id="ex1-word-bank" class="flex flex-wrap gap-3 mb-8 bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    </div>
+
+                <div class="border-t border-slate-200 pt-6">
+                    <h3 class="font-bold text-slate-700 mb-4 uppercase text-sm tracking-widest"><i class="fa-solid fa-link text-Blue mr-2"></i>Các cặp bạn đã chọn:</h3>
+                    <div id="ex1-pairs-container" class="flex flex-wrap gap-4 min-h-[60px]">
+                        </div>
+                </div>
+            </div>
+
+            <div class="bento-card p-6 md:p-10 mb-10">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 rounded-full bg-navyBlue text-white flex items-center justify-center font-bold text-xl mr-4 shadow-md">2</div>
+                    <h2 class="text-2xl font-black text-navyBlue">Underline the collocations in this text.</h2>
+                </div>
+                <p class="text-slate-500 mb-6 italic"><i class="fa-solid fa-circle-info mr-1"></i> Hướng dẫn: Nhấp trực tiếp vào các cụm từ trong đoạn văn dưới đây mà bạn cho là Collocation.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-0 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
+                    <div class="md:col-span-3 bg-white p-8 text-slate-800 text-lg leading-loose font-medium border-r border-slate-200">
+                        When <span class="ex2-word" data-correct="false">I left university</span> I <span class="ex2-word" data-correct="true">made a decision</span> to <span class="ex2-word" data-correct="true">take up</span> a profession in which I could be <span class="ex2-word" data-correct="false">creative</span>. I could <span class="ex2-word" data-correct="true">play the guitar</span>, but I'd never <span class="ex2-word" data-correct="true">written any songs</span>. Nonetheless, I decided to become a singer-songwriter. I <span class="ex2-word" data-correct="true">made some recordings</span> but I had a rather <span class="ex2-word" data-correct="true">heavy cold</span>, so they didn't sound good. I made some more, and sent them to a <span class="ex2-word" data-correct="true">record company</span> and waited for them to reply.<br><br>
+                        So, while I was waiting to <span class="ex2-word" data-correct="false">become famous</span>, I got a job in a <span class="ex2-word" data-correct="true">fast-food restaurant</span>. That was five years ago. I'm still <span class="ex2-word" data-correct="false">doing the same job</span>.
+                    </div>
+                    <div class="md:col-span-2 bg-slate-100 flex items-center justify-center relative min-h-[250px]">
+                        <img src="U1.png" alt="Mô tả ảnh" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card p-6 md:p-10 mb-10">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 rounded-full bg-navyBlue text-white flex items-center justify-center font-bold text-xl mr-4 shadow-md">3</div>
+                    <h2 class="text-2xl font-black text-navyBlue">Match the halves to make correct collocations.</h2>
+                </div>
+                <p class="text-slate-500 mb-8 italic"><i class="fa-solid fa-circle-info mr-1"></i> Hướng dẫn: Chọn 1 từ ở cột trái, sau đó chọn 1 từ ở cột phải để nối chúng lại.</p>
+
+                <div class="relative max-w-2xl mx-auto" id="ex3-container">
+                    <svg class="svg-line-container" id="ex3-svg"></svg>
+                    <div class="flex justify-between items-stretch">
+                        <div class="w-[40%] flex flex-col gap-3" id="ex3-colA">
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="L1">tourist</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="L2">fund</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="L3">from</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="L4">thank</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="L5">utterly</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="L6">hearts</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="L7">reach</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="L8">lose</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="L9">do</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="L10">mental</div>
+                        </div>
+
+                        <div class="w-[20%]"></div>
+
+                        <div class="w-[40%] flex flex-col gap-3" id="ex3-colB">
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="R1">scratch</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="R2">destination</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="R3">impossible</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="R4">an agreement</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="R5">raising</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="R6">harm</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="R7">health</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="R8">break</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="R9">weight</div>
+                            <div class="match-item rounded-lg py-3 px-4 text-center font-bold relative z-20" data-id="R10">warmly</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card p-6 md:p-10 mb-10">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 rounded-full bg-navyBlue text-white flex items-center justify-center font-bold text-xl mr-4 shadow-md">4</div>
+                    <h2 class="text-2xl font-black text-navyBlue">Choose the correct feeling from the box to complete each sentence.</h2>
+                </div>
+                <p class="text-slate-500 mb-6 italic"><i class="fa-solid fa-circle-info mr-1"></i> Hướng dẫn: Kéo từ trong khung và thả vào các ô trống thích hợp.</p>
+
+                <div id="drag-source-container" class="flex flex-wrap justify-center gap-4 border-2 border-slate-200 p-6 rounded-xl mb-10 min-h-[80px]">
+                    <div class="drag-item cursor-grab bg-white border-2 border-navyBlue text-navyBlue font-bold py-2 px-6 rounded-lg shadow-sm hover:bg-slate-50" draggable="true" data-word="anger">anger</div>
+                    <div class="drag-item cursor-grab bg-white border-2 border-navyBlue text-navyBlue font-bold py-2 px-6 rounded-lg shadow-sm hover:bg-slate-50" draggable="true" data-word="horror">horror</div>
+                    <div class="drag-item cursor-grab bg-white border-2 border-navyBlue text-navyBlue font-bold py-2 px-6 rounded-lg shadow-sm hover:bg-slate-50" draggable="true" data-word="tears">tears</div>
+                    <div class="drag-item cursor-grab bg-white border-2 border-navyBlue text-navyBlue font-bold py-2 px-6 rounded-lg shadow-sm hover:bg-slate-50" draggable="true" data-word="nostalgia">nostalgia</div>
+                    <div class="drag-item cursor-grab bg-white border-2 border-navyBlue text-navyBlue font-bold py-2 px-6 rounded-lg shadow-sm hover:bg-slate-50" draggable="true" data-word="pride">pride</div>
+                    <div class="drag-item cursor-grab bg-white border-2 border-navyBlue text-navyBlue font-bold py-2 px-6 rounded-lg shadow-sm hover:bg-slate-50" draggable="true" data-word="pride">pride</div>
+                </div>
+
+                <div class="space-y-6 text-lg text-slate-700">
+                    <p>1. Most older people feel a slight pang of <span class="drop-zone" data-ans="nostalgia"></span> as they think back on their schooldays.</p>
+                    <p>2. Grace's father was filled with <span class="drop-zone" data-ans="horror"></span> when he saw that she had dyed her beautiful black hair blonde.</p>
+                    <p>3. When Daniel saw how harshly the poor were treated by the wealthy landowners he felt a surge of <span class="drop-zone" data-ans="anger"></span>.</p>
+                    <p>4. Swelling with <span class="drop-zone" data-ans="pride"></span>, Jack watched his daughter pick up her violin and play.</p>
+                    <p>5. When she saw her exam results, Kate burst into <span class="drop-zone" data-ans="tears"></span>.</p>
+                    <p>6. If people have a sense of <span class="drop-zone" data-ans="pride"></span> in their town, they are more likely to behave well there.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 mb-8">
+                <button id="btn-check-answers" class="px-12 py-5 bg-gradient-to-r from-navyBlue to-ukBlue text-white font-black rounded-full text-xl shadow-[0_10px_30px_rgba(19,69,111,0.4)] hover:shadow-[0_10px_40px_rgba(19,69,111,0.6)] transition-all duration-300 transform hover:scale-105 uppercase tracking-wider relative overflow-hidden group">
+                    <span class="relative z-10"><i class="fa-solid fa-check-double mr-2"></i> Kiểm tra đáp án</span>
+                    <div class="absolute inset-0 w-full h-full bg-white opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                </button>
+            </div>
+
+            <!-- CTA → Học Collocation -->
+            <div class="mt-4 mb-4 text-center">
+                <p class="text-slate-500 font-semibold text-base mb-5">Làm bài xong rồi thì mau học collocation liền đê <span class="text-xl">⚡</span></p>
+                <button id="btn-go-flashcard" class="inline-flex items-center gap-3 px-10 py-4 bg-gradient-to-r from-lessonIndigo to-ukRed text-white font-black rounded-2xl text-lg shadow-[0_8px_24px_rgba(41,32,106,0.35)] hover:shadow-[0_12px_32px_rgba(41,32,106,0.5)] transition-all duration-300 transform hover:-translate-y-1 hover:scale-105">
+                    <i class="fa-solid fa-layer-group text-xl"></i> Học Collocation
+                    <i class="fa-solid fa-arrow-right text-base"></i>
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ===== MÀN HÌNH HỌC COLLOCATIONS ===== -->
+        <section id="flashcard-content" class="hidden animate-fade-in-up">
+
+            <div class="bento-card overflow-hidden">
+                <!-- Vùng chèn ảnh GIF -->
+                <div class="w-full bg-slate-100 flex items-center justify-center py-6">
+    <img src="mừng.gif" alt="GIF học collocation"
+         class="aspect-square w-[80%] max-w-[380px] object-cover rounded-2xl shadow-lg"
+         onerror="this.parentElement.innerHTML='<div class=\'aspect-square w-[80%] max-w-[380px] flex flex-col items-center justify-center gap-3 bg-slate-100 rounded-2xl\'><i class=\'fa-regular fa-image text-6xl text-slate-300\'></i><p class=\'text-slate-400 font-semibold text-sm uppercase tracking-widest\'>Vùng chèn ảnh GIF</p></div>'">
+</div>
+                <!-- Banner tím -->
+                <div class="bg-lessonIndigo px-8 py-6 flex items-center justify-center">
+                    <p class="text-white font-black text-xl md:text-2xl tracking-wide text-center">
+                        hổng có gì học hết hẹ hẹ
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- TAB NAVIGATION ---
+            const tabLesson = document.getElementById('tab-lesson');
+            const tabExercise = document.getElementById('tab-exercise');
+            const tabFlashcard = document.getElementById('tab-flashcard');
+            const sectionLesson = document.getElementById('lesson-content');
+            const sectionExercise = document.getElementById('exercise-content');
+            const sectionFlashcard = document.getElementById('flashcard-content');
+
+            function setActiveTab(tab) {
+                // tab: 'lesson' | 'exercise' | 'flashcard'
+                const map = {
+                    lesson:    { btn: tabLesson,    section: sectionLesson },
+                    exercise:  { btn: tabExercise,  section: sectionExercise },
+                    flashcard: { btn: tabFlashcard,  section: sectionFlashcard },
+                };
+                Object.entries(map).forEach(([key, { btn, section }]) => {
+                    if (key === tab) {
+                        section.classList.remove('hidden');
+                        btn.classList.replace('bg-transparent', 'bg-[#E8F0FE]');
+                        btn.classList.replace('text-slate-400', 'text-ukBlue');
+                    } else {
+                        section.classList.add('hidden');
+                        btn.classList.replace('bg-[#E8F0FE]', 'bg-transparent');
+                        btn.classList.replace('text-ukBlue', 'text-slate-400');
+                    }
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (tab === 'exercise') setTimeout(updateSvgLines, 100);
+            }
+
+            function switchTab(isExercise) {
+                setActiveTab(isExercise ? 'exercise' : 'lesson');
+            }
+
+            tabLesson.addEventListener('click', () => setActiveTab('lesson'));
+            tabExercise.addEventListener('click', () => setActiveTab('exercise'));
+            tabFlashcard.addEventListener('click', () => setActiveTab('flashcard'));
+
+            document.getElementById('btn-go-flashcard').addEventListener('click', () => setActiveTab('flashcard'));
+
+            // --- BÀI 1: TẠO COLOCATIONS ---
+            const ex1Words = ['an effort', 'ancient', 'bitterly', 'make (1)', 'breakfast', 'cold', 'dark', 'engine', 'forbidden', 'mistakes', 'have', 'make (2)', 'meal', 'monument', 'pitch', 'powerful', 'strictly', 'substantial', 'TV', 'watch'];
+            const ex1ValidPairs = [
+                ['make (1)', 'an effort'], ['make (2)', 'an effort'], 
+                ['ancient', 'monument'], ['bitterly', 'cold'], 
+                ['make (1)', 'breakfast'], ['make (2)', 'breakfast'], ['have', 'breakfast'],
+                ['pitch', 'dark'], ['powerful', 'engine'], 
+                ['strictly', 'forbidden'], ['make (1)', 'mistakes'], ['make (2)', 'mistakes'],
+                ['have', 'meal'], ['substantial', 'meal'], ['watch', 'TV']
+            ];
+
+            const ex1Bank = document.getElementById('ex1-word-bank');
+            const ex1PairsContainer = document.getElementById('ex1-pairs-container');
+            let ex1SelectedEl = null;
+
+            ex1Words.forEach(word => {
+                const btn = document.createElement('button');
+                btn.className = "word-chip px-5 py-2.5 bg-white border-2 border-slate-200 text-slate-700 font-bold rounded-xl hover:border-navyBlue focus:outline-none";
+                btn.textContent = word.replace(' (1)', '').replace(' (2)', '');
+                btn.dataset.raw = word;
+                btn.onclick = () => handleEx1Click(btn);
+                ex1Bank.appendChild(btn);
+            });
+
+            function handleEx1Click(btn) {
+                if(btn.parentElement === ex1PairsContainer.parentElement) return; 
+
+                if(!ex1SelectedEl) {
+                    ex1SelectedEl = btn;
+                    btn.classList.replace('border-slate-200', 'border-navyBlue');
+                    btn.classList.add('bg-[#E8F0FE]', 'text-navyBlue');
+                } else if(ex1SelectedEl === btn) {
+                    btn.classList.replace('border-navyBlue', 'border-slate-200');
+                    btn.classList.remove('bg-[#E8F0FE]', 'text-navyBlue');
+                    ex1SelectedEl = null;
+                } else {
+                    createPair(ex1SelectedEl, btn);
+                    ex1SelectedEl = null;
+                }
+            }
+
+            function createPair(btn1, btn2) {
+                btn1.classList.replace('border-navyBlue', 'border-slate-200');
+                btn1.classList.remove('bg-[#E8F0FE]', 'text-navyBlue');
+                
+                const pairBox = document.createElement('div');
+                pairBox.className = "flex items-center bg-navyBlue text-white rounded-xl overflow-hidden shadow-sm cursor-pointer hover:bg-slate-700 transition-colors group";
+                pairBox.title = "Nhấp để hủy cặp này";
+                pairBox.dataset.w1 = btn1.dataset.raw;
+                pairBox.dataset.w2 = btn2.dataset.raw;
+                
+                pairBox.innerHTML = `
+                    <span class="px-4 py-2 border-r border-white/20">${btn1.textContent}</span>
+                    <span class="px-4 py-2">${btn2.textContent}</span>
+                    <div class="px-3 py-2 bg-black/20 group-hover:bg-black/40"><i class="fa-solid fa-xmark text-sm"></i></div>
+                `;
+
+                pairBox.onclick = () => {
+                    ex1Bank.appendChild(btn1);
+                    ex1Bank.appendChild(btn2);
+                    pairBox.remove();
+                };
+
+                ex1PairsContainer.appendChild(pairBox);
+                btn1.remove(); btn2.remove();
+            }
+
+            // --- BÀI 2: CHỌN TRONG VĂN BẢN ---
+            const ex2Words = document.querySelectorAll('.ex2-word');
+            ex2Words.forEach(word => {
+                word.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                });
+            });
+
+            // --- BÀI 3: NỐI CỘT (ĐƯỜNG CONG) ---
+            let selectedEx3Node = null;
+            const ex3Lines = []; 
+            const svgContainer = document.getElementById('ex3-svg');
+            const ex3Nodes = document.querySelectorAll('.match-item');
+            
+            const ex3CorrectPairs = {
+                'L1':'R2', 'L2':'R5', 'L3':'R1', 'L4':'R10', 'L5':'R3',
+                'L6':'R8', 'L7':'R4', 'L8':'R9', 'L9':'R6', 'L10':'R7'
+            };
+
+            ex3Nodes.forEach(node => {
+                node.addEventListener('click', function() {
+                    const id = this.dataset.id;
+                    const isLeft = id.startsWith('L');
+
+                    const existingLineIdx = ex3Lines.findIndex(l => l.lId === id || l.rId === id);
+                    if(existingLineIdx > -1) {
+                        const removed = ex3Lines[existingLineIdx];
+                        if (removed.lineEl && removed.lineEl.parentNode) {
+                            svgContainer.removeChild(removed.lineEl);
+                        }
+                        const defs = svgContainer.querySelector('defs');
+                        if (defs) {
+                            const grad = defs.querySelector('#' + removed.gradId);
+                            const filt = defs.querySelector('#' + removed.filterId);
+                            if (grad) defs.removeChild(grad);
+                            if (filt) defs.removeChild(filt);
+                        }
+                        removed.lNode.classList.remove('active', 'matched');
+                        removed.rNode.classList.remove('active', 'matched');
+                        ex3Lines.splice(existingLineIdx, 1);
+                        this.classList.remove('active', 'matched');
+                        return;
+                    }
+
+                    if(!selectedEx3Node) {
+                        selectedEx3Node = this;
+                        this.classList.add('active');
+                    } else if(selectedEx3Node === this) {
+                        selectedEx3Node = null;
+                        this.classList.remove('active');
+                    } else {
+                        const selId = selectedEx3Node.dataset.id;
+                        const selIsLeft = selId.startsWith('L');
+                        
+                        if(selIsLeft !== isLeft) {
+                            const lNode = selIsLeft ? selectedEx3Node : this;
+                            const rNode = !selIsLeft ? selectedEx3Node : this;
+                            drawCurve(lNode, rNode);
+                            lNode.classList.remove('active');
+                            rNode.classList.remove('active');
+                            lNode.classList.add('matched');
+                            rNode.classList.add('matched');
+                            selectedEx3Node = null;
+                        } else {
+                            selectedEx3Node.classList.remove('active');
+                            selectedEx3Node = this;
+                            this.classList.add('active');
+                        }
+                    }
+                });
+            });
+
+            const lineColors = [
+                { stroke: '#13456F', glow: 'rgba(19,69,111,0.2)' }
+            ];
+            let colorIndex = 0;
+
+            function getPathD(x1, y1, x2, y2) {
+                const midX = (x1 + x2) / 2;
+                const dy = y2 - y1;
+                const dx = x2 - x1;
+                const cpX1 = x1 + dx * 0.45;
+                const cpX2 = x2 - dx * 0.45;
+                return `M ${x1} ${y1} C ${cpX1} ${y1}, ${cpX2} ${y2}, ${x2} ${y2}`;
+            }
+
+            function drawCurve(lNode, rNode, color = null) {
+                const rectL = lNode.getBoundingClientRect();
+                const rectR = rNode.getBoundingClientRect();
+                const svgRect = svgContainer.getBoundingClientRect();
+
+                const x1 = rectL.right - svgRect.left;
+                const y1 = rectL.top + rectL.height / 2 - svgRect.top;
+                const x2 = rectR.left - svgRect.left;
+                const y2 = rectR.top + rectR.height / 2 - svgRect.top;
+
+                const chosenColor = lineColors[0]; 
+
+                const gradId = `grad-${lNode.dataset.id}-${rNode.dataset.id}`;
+                const filterId = `glow-${lNode.dataset.id}-${rNode.dataset.id}`;
+
+                let defs = svgContainer.querySelector('defs');
+                if (!defs) {
+                    defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+                    svgContainer.appendChild(defs);
+                }
+
+                const grad = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
+                grad.setAttribute('id', gradId);
+                grad.setAttribute('x1', '0%'); grad.setAttribute('y1', '0%');
+                grad.setAttribute('x2', '100%'); grad.setAttribute('y2', '0%');
+                const stop1 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+                stop1.setAttribute('offset', '0%');
+                stop1.setAttribute('stop-color', '#13456F');
+                const stop2 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+                stop2.setAttribute('offset', '100%');
+                stop2.setAttribute('stop-color', '#13456F');
+                grad.appendChild(stop1); grad.appendChild(stop2);
+                defs.appendChild(grad);
+
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                const d = getPathD(x1, y1, x2, y2);
+                path.setAttribute('d', d);
+                path.setAttribute('stroke', `url(#${gradId})`);
+                path.setAttribute('stroke-width', '3');
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke-linecap', 'round');
+
+                const pathLength = path.getTotalLength ? path.getTotalLength() : 300;
+                path.style.strokeDasharray = pathLength;
+                path.style.strokeDashoffset = pathLength;
+                path.style.transition = 'stroke-dashoffset 0.5s cubic-bezier(0.4,0,0.2,1)';
+                g.appendChild(path);
+
+                const dot1 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                dot1.setAttribute('cx', x1); dot1.setAttribute('cy', y1); dot1.setAttribute('r', '5');
+                dot1.setAttribute('fill', '#13456F');
+                const dot2 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                dot2.setAttribute('cx', x2); dot2.setAttribute('cy', y2); dot2.setAttribute('r', '5');
+                dot2.setAttribute('fill', '#13456F');
+                g.appendChild(dot1); g.appendChild(dot2);
+
+                svgContainer.appendChild(g);
+
+                requestAnimationFrame(() => {
+                    path.style.strokeDashoffset = '0';
+                });
+
+                ex3Lines.push({
+                    lId: lNode.dataset.id,
+                    rId: rNode.dataset.id,
+                    lineEl: g,
+                    gradId, filterId,
+                    lNode, rNode,
+                    mainPath: path, dot1, dot2
+                });
+            }
+
+            function updateSvgLines() {
+                ex3Lines.forEach(item => {
+                    const rectL = item.lNode.getBoundingClientRect();
+                    const rectR = item.rNode.getBoundingClientRect();
+                    const svgRect = svgContainer.getBoundingClientRect();
+                    const x1 = rectL.right - svgRect.left;
+                    const y1 = rectL.top + rectL.height / 2 - svgRect.top;
+                    const x2 = rectR.left - svgRect.left;
+                    const y2 = rectR.top + rectR.height / 2 - svgRect.top;
+                    const d = getPathD(x1, y1, x2, y2);
+                    item.mainPath.setAttribute('d', d);
+                    item.dot1.setAttribute('cx', x1); item.dot1.setAttribute('cy', y1);
+                    item.dot2.setAttribute('cx', x2); item.dot2.setAttribute('cy', y2);
+                });
+            }
+            window.addEventListener('resize', updateSvgLines);
+
+            // --- BÀI 4: DRAG & DROP ---
+            const dragItems = document.querySelectorAll('.drag-item');
+            const dropZones = document.querySelectorAll('.drop-zone');
+            const dragSource = document.getElementById('drag-source-container');
+            let draggedItem = null;
+
+            dragItems.forEach(item => {
+                item.addEventListener('dragstart', function() {
+                    draggedItem = this;
+                    setTimeout(() => this.classList.add('opacity-50'), 0);
+                });
+                item.addEventListener('dragend', function() {
+                    draggedItem = null;
+                    this.classList.remove('opacity-50');
+                });
+            });
+
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    zone.classList.add('drag-over');
+                });
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('drag-over');
+                });
+                zone.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('drag-over');
+                    if(draggedItem) {
+                        if(this.children.length > 0) {
+                            dragSource.appendChild(this.children[0]);
+                        }
+                        this.appendChild(draggedItem);
+                    }
+                });
+            });
+
+            dragSource.addEventListener('dragover', e => e.preventDefault());
+            dragSource.addEventListener('drop', function(e) {
+                e.preventDefault();
+                if(draggedItem) {
+                    this.appendChild(draggedItem);
+                }
+            });
+
+            // --- KIỂM TRA ĐÁP ÁN (ĐÃ ĐỒNG BỘ MÀU) ---
+            document.getElementById('btn-check-answers').addEventListener('click', function() {
+                let isAllPerfect = true;
+
+                // Check Ex1
+                const formedPairs = Array.from(ex1PairsContainer.children);
+                formedPairs.forEach(pairEl => {
+                    const w1 = pairEl.dataset.w1;
+                    const w2 = pairEl.dataset.w2;
+                    let isCorrect = ex1ValidPairs.some(p => (p[0]===w1 && p[1]===w2) || (p[0]===w2 && p[1]===w1));
+                    
+                    if(isCorrect) {
+                        pairEl.classList.replace('bg-navyBlue', 'bg-green-600');
+                    } else {
+                        pairEl.classList.replace('bg-navyBlue', 'bg-red-400');
+                        isAllPerfect = false;
+                    }
+                });
+                if(formedPairs.length < 10) isAllPerfect = false;
+
+                // Check Ex2
+                ex2Words.forEach(word => {
+                    const isTarget = word.dataset.correct === "true";
+                    const isSelected = word.classList.contains('selected');
+                    word.style.backgroundColor = '';
+                    word.style.borderBottomColor = '';
+
+                    if(isTarget && isSelected) {
+                        word.style.backgroundColor = 'rgba(22, 163, 74, 0.2)'; /* Xanh lá */
+                        word.style.borderBottomColor = '#16a34a';
+                    } else if (isTarget && !isSelected) {
+                        word.style.borderBottomColor = '#13456F';
+                        isAllPerfect = false;
+                    } else if (!isTarget && isSelected) {
+                        word.style.backgroundColor = 'rgba(239, 68, 68, 0.2)'; /* Đỏ nhạt */
+                        word.style.borderBottomColor = '#f87171';
+                        isAllPerfect = false;
+                    }
+                });
+
+                // Check Ex3
+                ex3Lines.forEach(item => {
+                    if(ex3CorrectPairs[item.lId] === item.rId) {
+                        item.mainPath.setAttribute('stroke', '#16a34a');
+                        item.dot1.setAttribute('fill', '#16a34a');
+                        item.dot2.setAttribute('fill', '#16a34a');
+                    } else {
+                        item.mainPath.setAttribute('stroke', '#f87171');
+                        item.dot1.setAttribute('fill', '#f87171');
+                        item.dot2.setAttribute('fill', '#f87171');
+                        isAllPerfect = false;
+                    }
+                });
+                if(ex3Lines.length < 10) isAllPerfect = false;
+
+                // Check Ex4
+                dropZones.forEach(zone => {
+                    zone.style.borderColor = '#94a3b8';
+                    zone.style.backgroundColor = '#f1f5f9';
+                    
+                    if(zone.children.length > 0) {
+                        const ans = zone.children[0].dataset.word;
+                        const correctAns = zone.dataset.ans;
+                        if(ans === correctAns) {
+                            zone.style.borderColor = '#16a34a';
+                            zone.style.backgroundColor = '#dcfce7'; /* Xanh lá nhạt */
+                        } else {
+                            zone.style.borderColor = '#f87171';
+                            zone.style.backgroundColor = '#fee2e2'; /* Đỏ nhạt */
+                            isAllPerfect = false;
+                        }
+                    } else {
+                        zone.style.borderColor = '#f87171';
+                        isAllPerfect = false;
+                    }
+                });
+
+                if(isAllPerfect) {
+                    alert("🎉 Tuyệt vời! Bạn đã trả lời chính xác tất cả các câu hỏi!");
+                } else {
+                    alert("Bạn có một vài chỗ chưa đúng hoặc làm thiếu. Hãy kiểm tra lại các phần đánh dấu Đỏ/Xanh nhé!");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
